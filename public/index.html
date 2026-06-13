@@ -1,0 +1,2053 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>هايبر وماركت تاليا - اشترِ أكثر ووفر أكثر</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#9C27B0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تاليا">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{yellow:'#FFD700',purple:'#9C27B0',dark:'#6A1B9A',deep:'#4A148C'}}}}}</script>
+<style>
+:root{--y:#FFD700;--yl:#FFF9D6;--yd:#E6B800;--p:#9C27B0;--pd:#6A1B9A;--pp:#4A148C;--pl:#F3E5F5;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:#f8f8f8;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:#f1f1f1;}::-webkit-scrollbar-thumb{background:var(--p);border-radius:10px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes bounceIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.4)}50%{box-shadow:0 0 40px rgba(255,215,0,.8)}}
+
+.float{animation:float 4s ease-in-out infinite}
+.spin-slow{animation:spin 20s linear infinite}
+.pulse-slow{animation:pulse2 2s ease-in-out infinite}
+.glow-anim{animation:glow 2s ease-in-out infinite}
+
+/* Header */
+.header{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);box-shadow:0 2px 30px rgba(156,39,176,.1);position:sticky;top:0;z-index:100;transition:all .3s}
+.header.scrolled{box-shadow:0 4px 40px rgba(156,39,176,.2)}
+
+/* Hero */
+.hero-bg{background:linear-gradient(135deg,#FFD700 0%,#FFBA00 35%,#9C27B0 65%,#4A148C 100%);min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-circle{position:absolute;border-radius:50%;filter:blur(60px);opacity:.15;}
+
+/* Cards */
+.pcard{background:#fff;border-radius:20px;overflow:hidden;border:1.5px solid #f0e5f5;transition:all .35s cubic-bezier(.34,1.56,.64,1);cursor:pointer;}
+.pcard:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(156,39,176,.18);border-color:var(--p);}
+.pcard:hover .pimg{transform:scale(1.1);}
+.pimg{transition:transform .5s ease;width:100%;height:100%;object-fit:cover;}
+
+.catcard{border-radius:24px;overflow:hidden;cursor:pointer;transition:all .3s ease;position:relative;}
+.catcard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.15);}
+.catcard:hover img{transform:scale(1.08);}
+.catcard img{transition:transform .5s ease;}
+
+/* Badge */
+.dbadge{background:linear-gradient(135deg,#ff3333,#cc0000);animation:pulse2 1.5s ease-in-out infinite;color:#fff;font-weight:900;border-radius:50px;font-size:11px;padding:3px 8px;}
+
+/* Buttons */
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:14px;font-weight:800;cursor:pointer;transition:all .3s ease;border:none;position:relative;overflow:hidden;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(156,39,176,.4);}
+.btn-y{background:linear-gradient(135deg,#FFD700,#FFBA00);color:#333;border-radius:14px;font-weight:800;cursor:pointer;transition:all .3s;border:none;}
+.btn-y:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,215,0,.5);}
+.btn-g{background:#25D366;color:#fff;border-radius:14px;font-weight:800;cursor:pointer;transition:all .3s;border:none;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,.4);}
+
+/* Section title */
+.stitle{font-weight:900;color:var(--pd);position:relative;display:inline-block;}
+.stitle::after{content:'';position:absolute;bottom:-8px;right:0;width:55%;height:4px;background:linear-gradient(90deg,var(--p),var(--y));border-radius:10px;}
+
+/* Cart sidebar */
+.csidebar{position:fixed;top:0;right:0;height:100%;width:100%;max-width:380px;background:#fff;z-index:200;overflow-y:auto;transform:translateX(100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:-10px 0 60px rgba(0,0,0,.15);}
+.csidebar.open{transform:translateX(0);}
+
+/* Overlay */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.show{opacity:1;pointer-events:all;}
+
+/* Toast */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(120px);background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:14px 28px;border-radius:50px;font-weight:800;font-size:14px;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 10px 30px rgba(156,39,176,.4);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s;background:rgba(0,0,0,.6);}
+.modal.show{opacity:1;pointer-events:all;}
+.mbox{background:#fff;border-radius:28px;max-width:520px;width:100%;overflow:hidden;transform:scale(.88);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto;}
+.modal.show .mbox{transform:scale(1);}
+
+/* Tabs */
+.tab{border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;transition:all .25s;padding:8px 16px;border:1.5px solid #e5e7eb;background:#fff;color:#555;}
+.tab.active{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-color:transparent;}
+.tab:hover:not(.active){border-color:var(--p);color:var(--p);}
+
+/* Stars */
+.stars{color:#FFD700;}
+
+/* Nav link */
+.nlink{font-weight:600;font-size:14px;color:#555;transition:color .2s;position:relative;}
+.nlink::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--y);border-radius:10px;transition:width .3s;}
+.nlink:hover{color:var(--pd);}
+.nlink:hover::after,.nlink.active::after{width:100%;}
+
+/* Testimonial */
+.tcard{background:#fff;border-radius:24px;box-shadow:0 8px 30px rgba(156,39,176,.08);border-top:4px solid var(--y);transition:all .3s;}
+.tcard:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(156,39,176,.15);}
+
+/* Scrolling ticker */
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,var(--pp),var(--p));padding:10px 0;}
+.ticker{display:flex;width:max-content;animation:marquee 30s linear infinite;}
+.ticker:hover{animation-play-state:paused;}
+
+/* Countdown */
+.cbox{background:var(--pp);color:#fff;border-radius:12px;padding:10px 14px;min-width:58px;text-align:center;}
+
+/* Stat */
+.statcard{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.06);transition:all .3s;}
+.statcard:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(156,39,176,.12);}
+
+/* Offer card */
+.ocard{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:all .35s;border:1.5px solid #f0e5f5;}
+.ocard:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(156,39,176,.18);border-color:var(--p);}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+/* Footer */
+.footer{background:linear-gradient(135deg,#1a0030 0%,#2d004d 50%,#1a0030 100%);}
+
+/* WhatsApp */
+.wa{background:#25D366;box-shadow:0 5px 20px rgba(37,211,102,.5);transition:all .3s;animation:float 3s ease-in-out infinite;position:fixed;bottom:24px;left:24px;z-index:99;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.wa:hover{transform:scale(1.15) translateY(-5px);box-shadow:0 12px 35px rgba(37,211,102,.7);}
+.wa-ping{position:absolute;inset:0;border-radius:50%;background:#4ade80;animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite;opacity:.4;}
+
+/* Image wrapper */
+.imgw{overflow:hidden;}
+.imgw img{transition:transform .5s ease;}
+.imgw:hover img{transform:scale(1.08);}
+
+/* Section bg variations */
+.sec-a{background:#fff;}
+.sec-b{background:#f8f0ff;}
+.sec-c{background:#fffde7;}
+.sec-d{background:linear-gradient(135deg,#f8f0ff,#fffde7);}
+
+/* Price */
+.pold{text-decoration:line-through;color:#bbb;font-size:.82em;}
+.pnew{color:var(--pd);font-weight:900;}
+
+/* Cart item */
+.ci{border-bottom:1px solid #f5eeff;padding:12px 0;}
+.ci:last-child{border-bottom:none;}
+
+/* Search dropdown */
+.sdrop{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.15);z-index:50;overflow:hidden;display:none;}
+.sdrop.show{display:block;}
+
+/* Filter chips area */
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* Promo strip */
+.pstrip{background:linear-gradient(135deg,var(--pp),var(--p),#CE93D8);border-radius:28px;overflow:hidden;position:relative;}
+
+/* Quality badge */
+.qbadge{background:linear-gradient(135deg,#FFD700,#FFBA00);color:#333;border-radius:50px;font-weight:900;font-size:11px;padding:4px 10px;}
+
+/* Number input */
+.qty-btn{width:32px;height:32px;border-radius:10px;border:none;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+
+
+  #catsGrid{grid-template-columns:repeat(3,1fr)!important;}
+  #prodsGrid,#freshGrid,#offersGrid,#dealsGrid{grid-template-columns:repeat(2,1fr)!important;}
+}
+
+
+/* ========== RESPONSIVE MOBILE ========== */
+@media(max-width:768px){
+  #mbtn{display:block!important;}
+  #desknav{display:none!important;}
+  .logo-text{display:block!important;}
+  .phone-btn{display:none!important;}
+  .hero-bg{min-height:auto!important;}
+  .hero-t{font-size:2.2rem!important;line-height:1.2!important;}
+  .hero-s{font-size:1rem!important;}
+  section{padding:36px 0!important;}
+  .stitle{font-size:1.5rem!important;}
+  .pstrip{flex-direction:column!important;text-align:center!important;padding:24px 16px!important;}
+  .chips{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding-bottom:4px!important;}
+  .chips::-webkit-scrollbar{display:none!important;}
+  .mbox{margin:12px!important;border-radius:20px!important;max-height:90vh!important;}
+  .adm-mbox{margin:10px!important;}
+  .csidebar{max-width:100%!important;}
+  .about-grid > div:last-child{height:200px!important;}
+  .top-bar-sep{display:none!important;}
+  section > div[style*="max-width:1280px"],footer > div[style*="max-width:1280px"]{padding-left:14px!important;padding-right:14px!important;}
+}
+@media(max-width:480px){
+  .hero-t{font-size:1.9rem!important;}
+}
+
+/* Page loader */
+#loader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .5s;}
+#loader.out{opacity:0;pointer-events:none;}
+.loader-ring{width:60px;height:60px;border:5px solid var(--pl);border-top-color:var(--p);border-radius:50%;animation:spin 1s linear infinite;}
+
+/* Back to top */
+#btt{position:fixed;bottom:100px;left:24px;z-index:98;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(156,39,176,.4);transform:translateY(20px);opacity:0;transition:all .3s;}
+#btt.show{transform:translateY(0);opacity:1;}
+#btt:hover{transform:translateY(-3px);}
+
+/* ===== ADMIN PANEL ===== */
+#adminPanel{position:fixed;inset:0;z-index:500;background:#f4f0fa;overflow-y:auto;transform:translateX(100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+#adminPanel.open{transform:translateX(0);}
+.adm-card{background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.06);}
+.adm-btn{font-family:'Cairo',sans-serif;font-weight:800;cursor:pointer;border:none;border-radius:12px;transition:all .25s;}
+.adm-input{font-family:'Cairo',sans-serif;border:1.5px solid #e5e7eb;border-radius:12px;padding:11px 14px;font-size:14px;outline:none;width:100%;transition:border-color .2s;}
+.adm-input:focus{border-color:#9C27B0;box-shadow:0 0 0 3px rgba(156,39,176,.1);}
+.adm-row{background:#fff;border-radius:14px;border:1.5px solid #f0e5f5;transition:all .2s;}
+.adm-row:hover{border-color:#9C27B0;box-shadow:0 4px 15px rgba(156,39,176,.1);}
+.adm-modal{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.adm-modal.show{opacity:1;pointer-events:all;}
+.adm-mbox{background:#fff;border-radius:24px;max-width:540px;width:100%;max-height:92vh;overflow-y:auto;transform:scale(.9);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.adm-modal.show .adm-mbox{transform:scale(1);}
+.adm-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);padding:13px 26px;border-radius:50px;font-weight:800;font-size:14px;z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;font-family:'Cairo',sans-serif;}
+.adm-toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<!-- CUSTOMER INFO MODAL -->
+<div id="customerModal" class="modal">
+  <div class="mbox" style="max-width:460px;">
+    <div style="padding:28px 24px;">
+      <h3 style="font-weight:900;font-size:22px;color:var(--pd);margin-bottom:8px;text-align:center;">تأكيد الطلب</h3>
+      <p style="text-align:center;color:#666;font-size:14px;margin-bottom:24px;">يرجى إدخال بياناتك لإتمام الطلب</p>
+      
+      <div style="margin-bottom:16px;">
+        <label style="font-weight:700;font-size:13px;color:#555;display:block;margin-bottom:6px;">الاسم الكامل</label>
+        <input id="custName" type="text" placeholder="مثال: أحمد محمد" 
+               style="width:100%;padding:14px;border-radius:12px;border:1.5px solid #ddd;outline:none;font-size:15px;">
+      </div>
+      
+      <div style="margin-bottom:24px;">
+        <label style="font-weight:700;font-size:13px;color:#555;display:block;margin-bottom:6px;">رقم التليفون</label>
+        <input id="custPhone" type="tel" placeholder="012xxxxxxxx" 
+               style="width:100%;padding:14px;border-radius:12px;border:1.5px solid #ddd;outline:none;font-size:15px;">
+      </div>
+
+      <div style="display:flex;gap:12px;">
+        <button onclick="closeCustomerModal()" 
+                style="flex:1;padding:14px;background:#f1f1f1;color:#555;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+          إلغاء
+        </button>
+        <button onclick="submitOrder()" 
+                class="btn-p" style="flex:1;padding:14px;font-size:16px;">
+          إرسال الطلب عبر واتساب →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<body>
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="للأعلى">▲</button>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closeAll()"></div>
+
+<!-- CART SIDEBAR -->
+<div id="csidebar" class="csidebar">
+  <div style="background:linear-gradient(135deg,var(--pp),var(--p));padding:20px 16px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:24px;">🛒</span>
+      <div>
+        <div style="font-weight:900;font-size:18px;color:#fff;">سلة التسوق</div>
+        <div id="ccount-text" style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;">0 منتجات</div>
+      </div>
+    </div>
+    <button onclick="closeCart()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;">✕</button>
+  </div>
+  <div id="citems" style="padding:16px;flex:1;"></div>
+  <div id="cempty" style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;">
+    <div style="font-size:64px;margin-bottom:16px;">🛒</div>
+    <div style="font-weight:900;color:#555;font-size:18px;">السلة فارغة</div>
+    <div style="color:#999;font-size:13px;margin-top:6px;font-weight:600;">أضف منتجات لتبدأ التسوق!</div>
+    <button onclick="closeCart()" class="btn-p" style="margin-top:20px;padding:12px 28px;font-size:14px;">تسوق الآن 🛍️</button>
+  </div>
+  <div id="cfooter" style="padding:16px;border-top:1px solid #f0e5f5;background:#faf5ff;display:none;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:#888;font-weight:600;">
+      <span>عدد المنتجات</span><span id="c-qty">0</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:16px;align-items:center;">
+      <span style="font-weight:900;color:#333;font-size:16px;">الإجمالي</span>
+      <span id="ctotal" style="font-weight:900;font-size:26px;color:var(--pd);">0 ج.م</span>
+    </div>
+    <button onclick="checkout()" class="btn-p" style="width:100%;padding:16px;font-size:16px;">إتمام الشراء 🎉</button>
+    <button onclick="clearCart()" style="width:100%;padding:10px;margin-top:8px;border-radius:12px;border:1.5px solid #e5e7eb;background:#fff;color:#888;font-weight:700;font-size:13px;cursor:pointer;">مسح السلة</button>
+    <button onclick="closeCart()" style="width:100%;padding:10px;margin-top:6px;border-radius:12px;border:1.5px solid var(--pl);background:var(--pl);color:var(--pd);font-weight:700;font-size:13px;cursor:pointer;">مواصلة التسوق ←</button>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qmodal" class="modal">
+  <div class="mbox"><div id="qcontent"></div></div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="smodal" class="modal">
+  <div class="mbox" style="padding:40px;text-align:center;">
+    <div style="font-size:72px;margin-bottom:16px;animation:bounceIn .6s ease forwards;">🎉</div>
+    <div style="font-weight:900;font-size:26px;color:#333;margin-bottom:10px;">تم تقديم طلبك بنجاح!</div>
+    <div style="color:#888;font-weight:600;margin-bottom:6px;">سيتم التواصل معك خلال 30 دقيقة</div>
+    <a href="tel:01284756252" style="font-weight:900;font-size:20px;color:var(--pd);display:block;margin:12px 0;">📞 01284756252</a>
+    <div style="background:#fffde7;border:1.5px solid #FFD700;border-radius:16px;padding:14px;margin:16px 0;">
+      <div style="font-size:13px;color:#555;font-weight:600;">📍 المنزلة دقهلية · بجوار مسجد الجرايحي · خلف صيدلية مصباح</div>
+    </div>
+    <a href="https://wa.me/201284756252?text=مرحباً، قدمت طلب وأريد التأكيد" target="_blank" class="btn-g" style="display:block;padding:14px;font-size:15px;text-align:center;text-decoration:none;margin-bottom:10px;">تأكيد الطلب عبر واتساب 💬</a>
+    <button onclick="closeSuccess()" class="btn-y" style="width:100%;padding:14px;font-size:15px;">متابعة التسوق 🛒</button>
+  </div>
+</div>
+
+<!-- ======= TOP ANNOUNCEMENT BAR ======= -->
+<div style="background:linear-gradient(90deg,var(--pp),var(--p),var(--pd));padding:9px 0;text-align:center;">
+  <div style="color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:0 16px;">
+    <span>🎁 اشترِ بـ 200 ج.م واحصل على توصيل مجاني!</span>
+    <span class="top-bar-sep" style="color:rgba(255,255,255,.4);">|</span>
+    <span>⚡ توصيل سريع 30-60 دقيقة</span>
+    <span class="top-bar-sep" style="color:rgba(255,255,255,.4);">|</span>
+    <a href="tel:01284756252" style="color:#FFD700;font-weight:900;text-decoration:none;">📞 01284756252</a>
+  </div>
+</div>
+
+<!-- ======= HEADER ======= -->
+<header class="header" id="header">
+  <div style="max-width:1280px;margin:0 auto;padding:12px 20px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <!-- Logo -->
+      <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;">
+        <div id="logoSecret" onclick="handleLogoClick()" style="width:48px;height:48px;background:linear-gradient(135deg,var(--p),var(--pp));border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;box-shadow:0 4px 15px rgba(156,39,176,.35);">ت</div>
+        <div style="display:none;" class="logo-text">
+          <div style="font-weight:900;font-size:17px;color:var(--pd);line-height:1.2;">هايبر وماركت تاليا</div>
+          <div style="font-size:11px;font-weight:700;color:var(--yd);">تاليا حاجة حلوة في كل بيت ✨</div>
+        </div>
+      </a>
+      <!-- Search -->
+      <div style="flex:1;max-width:520px;position:relative;" class="search-wrap">
+        <div style="display:flex;border-radius:16px;overflow:hidden;border:2px solid var(--p);background:#fff;box-shadow:0 2px 12px rgba(156,39,176,.1);">
+          <input id="sinput" type="text" placeholder="ابحث: طماطم، أرز، دجاج، ألبان..." style="flex:1;padding:11px 16px;font-size:14px;font-family:'Cairo',sans-serif;border:none;outline:none;background:transparent;" oninput="doSearch(this.value)" onfocus="doSearch(this.value)">
+          <button style="padding:0 18px;background:linear-gradient(135deg,var(--p),var(--pd));border:none;cursor:pointer;color:#fff;font-size:16px;">🔍</button>
+        </div>
+        <div id="sdrop" class="sdrop"></div>
+      </div>
+      <!-- Actions -->
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-right:auto;">
+        <a href="tel:01284756252" style="display:none;align-items:center;gap:6px;background:#fffde7;border:1.5px solid var(--y);border-radius:12px;padding:8px 14px;text-decoration:none;color:var(--pd);font-weight:800;font-size:13px;" class="phone-btn">📞 01284756252</a>
+        <button onclick="toggleCart()" style="position:relative;background:linear-gradient(135deg,var(--p),var(--pd));border:none;border-radius:14px;padding:10px 16px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+          🛒 <span class="hidden sm:inline">السلة</span>
+          <span id="cbadge" style="display:none;position:absolute;top:-8px;left:-8px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;">0</span>
+        </button>
+        <button id="mbtn" onclick="toggleMobile()" style="background:var(--pl);border:none;border-radius:12px;padding:10px;cursor:pointer;color:var(--p);font-size:20px;display:none;">☰</button>
+      </div>
+    </div>
+    <!-- Desktop Nav -->
+    <nav id="desknav" style="display:flex;align-items:center;gap:0;margin-top:10px;padding-top:10px;border-top:1px solid #f0e5f5;overflow-x:auto;gap:4px;">
+      <a href="#home" class="nlink active" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">🏠 الرئيسية</a>
+      <a href="#categories" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">📦 التصنيفات</a>
+      <a href="#offers" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">🔥 العروض <span style="background:#ef4444;color:#fff;font-size:9px;font-weight:900;padding:2px 5px;border-radius:20px;margin-right:2px;">جديد</span></a>
+      <a href="#bestsellers" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">⭐ الأكثر مبيعاً</a>
+      <a href="#fresh" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">🥬 طازج يومياً</a>
+      <a href="#deals" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">💰 صفقات اليوم</a>
+      <a href="#about" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">ℹ️ عن تاليا</a>
+      <a href="#contact" class="nlink" style="padding:6px 12px;text-decoration:none;white-space:nowrap;">📍 تواصل</a>
+      <!-- ADMIN BUTTON HIDDEN - triple-click the logo to open -->
+      <button onclick="openAdmin()" id="hiddenAdminBtn" style="display:none;">⚙️ لوحة الإدارة</button>
+      <div style="margin-right:auto;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:#888;font-weight:600;white-space:nowrap;">📍 المنزلة · دقهلية</span>
+        <span style="font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;white-space:nowrap;" style="background:#e8f5e9;color:#2e7d32;">يفتح 8ص - 12م</span>
+      </div>
+    </nav>
+  </div>
+  <!-- Mobile nav -->
+  <div id="mobnav" style="display:none;border-top:1px solid #f0e5f5;background:#fff;padding:12px 16px;max-height:0;overflow:hidden;transition:max-height .4s ease;">
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;border-radius:14px;overflow:hidden;border:2px solid var(--p);">
+        <input type="text" placeholder="ابحث..." style="flex:1;padding:10px 14px;font-size:13px;font-family:'Cairo',sans-serif;border:none;outline:none;" oninput="doSearch(this.value)">
+        <button style="padding:0 14px;background:var(--p);border:none;color:#fff;cursor:pointer;">🔍</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <a href="#home" onclick="closeMobile()" style="text-align:center;padding:10px;border-radius:12px;background:var(--pl);color:var(--pd);font-weight:800;font-size:13px;text-decoration:none;">🏠 الرئيسية</a>
+      <a href="#categories" onclick="closeMobile()" style="text-align:center;padding:10px;border-radius:12px;background:var(--pl);color:var(--pd);font-weight:800;font-size:13px;text-decoration:none;">📦 التصنيفات</a>
+      <a href="#offers" onclick="closeMobile()" style="text-align:center;padding:10px;border-radius:12px;background:#fff9d6;color:#856600;font-weight:800;font-size:13px;text-decoration:none;">🔥 العروض</a>
+      <a href="#bestsellers" onclick="closeMobile()" style="text-align:center;padding:10px;border-radius:12px;background:var(--pl);color:var(--pd);font-weight:800;font-size:13px;text-decoration:none;">⭐ الأكثر مبيعاً</a>
+      <a href="#fresh" onclick="closeMobile()" style="text-align:center;padding:10px;border-radius:12px;background:#e8f5e9;color:#2e7d32;font-weight:800;font-size:13px;text-decoration:none;">🥬 طازج يومياً</a>
+      <a href="tel:01284756252" style="text-align:center;padding:10px;border-radius:12px;background:#e8f5e9;color:#2e7d32;font-weight:800;font-size:13px;text-decoration:none;">📞 01284756252</a>
+    </div>
+  </div>
+</header>
+
+<!-- ======= TICKER ======= -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🔥 عرض اليوم: طماطم طازجة بـ 8 ج.م/كيلو</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">⚡ دجاج طازج من المزرعة - أسعار لا تُصدق</span>
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🎁 اشتري بـ 200 ج.م واحصل على توصيل مجاني</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">🥛 عروض على الألبان والأجبان طول الأسبوع</span>
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🛒 تاليا حاجة حلوة في كل بيت!</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">🍎 فاكهة طازجة يومياً - خصم 30% على الفراولة والعنب</span>
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🔥 عرض اليوم: طماطم طازجة بـ 8 ج.م/كيلو</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">⚡ دجاج طازج من المزرعة - أسعار لا تُصدق</span>
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🎁 اشتري بـ 200 ج.م واحصل على توصيل مجاني</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">🥛 عروض على الألبان والأجبان طول الأسبوع</span>
+    <span style="color:#FFD700;font-weight:900;padding:0 24px;font-size:13px;white-space:nowrap;">🛒 تاليا حاجة حلوة في كل بيت!</span>
+    <span style="color:#fff;font-weight:700;padding:0 24px;font-size:13px;white-space:nowrap;">🍎 فاكهة طازجة يومياً - خصم 30% على الفراولة والعنب</span>
+  </div>
+</div>
+
+<!-- ======= HERO ======= -->
+<section id="home" class="hero-bg">
+  <div class="hero-circle" style="width:400px;height:400px;background:#fff;top:-100px;right:-100px;"></div>
+  <div class="hero-circle" style="width:300px;height:300px;background:#4A148C;bottom:-80px;left:-80px;"></div>
+  <div class="hero-circle" style="width:200px;height:200px;background:#FFD700;top:50%;left:40%;"></div>
+  <div style="position:absolute;top:15%;right:8%;width:80px;height:80px;border:3px solid rgba(255,255,255,.2);border-radius:50%;" class="spin-slow"></div>
+  <div style="position:absolute;bottom:20%;left:15%;width:50px;height:50px;border:3px solid rgba(255,215,0,.3);border-radius:50%;animation:spin 12s linear infinite reverse;"></div>
+
+  <div style="max-width:1280px;margin:0 auto;padding:80px 20px;position:relative;z-index:2;width:100%;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;" class="hero-grid">
+      <!-- Text -->
+      <div style="color:#fff;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:8px 18px;border-radius:50px;font-size:13px;font-weight:700;margin-bottom:24px;border:1px solid rgba(255,255,255,.25);">
+          <span style="width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block;animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite;opacity:.8;"></span>
+          متجر مفتوح الآن • عروض حصرية كل يوم
+        </div>
+        <h1 class="hero-t" style="font-size:4rem;font-weight:900;line-height:1.15;margin-bottom:20px;text-shadow:0 4px 20px rgba(0,0,0,.2);">
+          اشترِ أكثر<br>
+          <span style="color:#FFD700;text-shadow:0 0 40px rgba(255,215,0,.6);">ووفر أكثر</span>
+        </h1>
+        <p style="font-size:1.2rem;font-weight:700;margin-bottom:6px;opacity:.95;">هايبر وماركت تاليا 🏪</p>
+        <p style="opacity:.8;font-weight:600;margin-bottom:32px;line-height:1.7;font-size:15px;">
+          أجود المنتجات الطازجة بأفضل الأسعار في المنزلة<br>
+          <span style="color:#FFD700;font-weight:900;">تاليا حاجة حلوة في كل بيت 🏡</span>
+        </p>
+        <!-- Stats row -->
+        <div style="display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-size:2rem;font-weight:900;color:#FFD700;">+600</div>
+            <div style="font-size:11px;opacity:.7;font-weight:600;">منتج</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:2rem;font-weight:900;color:#FFD700;">+7K</div>
+            <div style="font-size:11px;opacity:.7;font-weight:600;">عميل</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:2rem;font-weight:900;color:#FFD700;">30د</div>
+            <div style="font-size:11px;opacity:.7;font-weight:600;">توصيل</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.2);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:2rem;font-weight:900;color:#FFD700;">100%</div>
+            <div style="font-size:11px;opacity:.7;font-weight:600;">جودة</div>
+          </div>
+        </div>
+        <!-- CTAs -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#bestsellers" class="btn-y" style="padding:14px 28px;font-size:16px;border-radius:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(255,215,0,.4);">🛒 تسوق الآن</a>
+          <a href="#offers" style="padding:14px 28px;font-size:16px;border-radius:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.7);color:#fff;font-weight:800;transition:all .3s;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">🔥 شاهد العروض</a>
+        </div>
+        <!-- Contact chip -->
+        <div style="margin-top:28px;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:12px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.2);">
+          <span style="font-size:20px;">📞</span>
+          <div>
+            <a href="tel:01284756252" style="font-weight:900;font-size:17px;color:#FFD700;text-decoration:none;">01284756252</a>
+            <div style="font-size:11px;opacity:.7;font-weight:600;">المنزلة · دقهلية · بجوار مسجد الجرايحي</div>
+          </div>
+        </div>
+      </div>
+      <!-- Hero visual -->
+      <div style="display:flex;justify-content:center;align-items:center;" class="float hero-img-col">
+        <div style="position:relative;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(255,215,0,.35) 0%,transparent 70%);transform:scale(1.4);"></div>
+          <div style="width:360px;height:360px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative;">
+            <img src="icons/ي.jpg" alt="سلة تسوق تاليا" style="width:100%;height:100%;object-fit:fill;" loading="eager">
+          </div>
+          <!-- Floating cards -->
+          <div style="position:absolute;top:-16px;right:-16px;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center;" class="pulse-slow">
+            <div style="font-weight:900;font-size:13px;color:var(--pd);">خصم حتى</div>
+            <div style="font-weight:900;font-size:28px;color:#ef4444;">50%</div>
+          </div>
+          <div style="position:absolute;bottom:-16px;left:-16px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;align-items:center;gap:8px;">
+            <span style="font-size:24px;">🥦</span>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:#888;">طازج يومياً</div>
+              <div style="font-size:13px;font-weight:900;color:var(--p);">خضار وفاكهة</div>
+            </div>
+          </div>
+          <div style="position:absolute;top:50%;right:-60px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);transform:translateY(-50%);">
+            <div style="font-size:11px;font-weight:600;color:#888;">التوصيل</div>
+            <div style="font-size:13px;font-weight:900;color:#16a34a;">30 دقيقة ⚡</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Wave bottom -->
+  <div style="position:absolute;bottom:-1px;left:0;right:0;">
+    <svg viewBox="0 0 1440 70" fill="#f8f8f8" xmlns="http://www.w3.org/2000/svg"><path d="M0,35 C360,70 1080,0 1440,35 L1440,70 L0,70 Z"/></svg>
+  </div>
+</section>
+
+<!-- ======= STATS ======= -->
+<section style="background:#f8f8f8;padding:40px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;" id="statsGrid"></div>
+  </div>
+</section>
+
+<!-- ======= CATEGORIES ======= -->
+<section id="categories" style="background:#fff;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="stitle" style="font-size:2.2rem;">تسوق حسب القسم</h2>
+      <p style="color:#888;font-weight:600;margin-top:18px;">اختر من +12 قسم متنوع بأكثر من 600 منتج</p>
+    </div>
+    <div id="catsGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px;"></div>
+  </div>
+</section>
+
+<!-- ======= FLASH OFFERS ======= -->
+<section id="offers" style="background:#f8f0ff;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px;">
+      <div class="reveal">
+        <h2 class="stitle" style="font-size:2.2rem;">عروض الأسبوع 🔥</h2>
+        <p style="color:#888;font-weight:600;margin-top:18px;">عروض حصرية ومحدودة - لا تفوتها!</p>
+      </div>
+      <div class="reveal" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 4px 20px rgba(0,0,0,.06);">
+        <span style="font-weight:800;color:#555;font-size:13px;">تنتهي خلال:</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <div class="cbox"><div id="ch" style="font-weight:900;font-size:20px;">12</div><div style="font-size:9px;opacity:.7;">ساعة</div></div>
+          <span style="font-weight:900;color:var(--pd);font-size:18px;">:</span>
+          <div class="cbox"><div id="cm" style="font-weight:900;font-size:20px;">30</div><div style="font-size:9px;opacity:.7;">دقيقة</div></div>
+          <span style="font-weight:900;color:var(--pd);font-size:18px;">:</span>
+          <div class="cbox"><div id="cs" style="font-weight:900;font-size:20px;">00</div><div style="font-size:9px;opacity:.7;">ثانية</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="offersGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;"></div>
+  </div>
+</section>
+
+<!-- ======= PROMO BANNER ======= -->
+<section style="padding:32px 0;background:#fff;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div class="pstrip" style="padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <div style="position:absolute;top:10px;right:20px;font-size:60px;opacity:.1;">🛒</div>
+      <div style="position:absolute;bottom:10px;left:80px;font-size:50px;opacity:.08;">🥑</div>
+      <div style="color:#fff;position:relative;z-index:1;">
+        <div style="font-size:12px;font-weight:800;color:#FFD700;margin-bottom:6px;">🎁 عرض التوصيل المجاني</div>
+        <h3 style="font-size:2rem;font-weight:900;">اشتري بـ 200 ج.م أو أكثر</h3>
+        <p style="opacity:.8;font-weight:600;margin-top:6px;">واحصل على توصيل مجاني لباب بيتك في المنزلة!</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;">
+        <div style="background:#FFD700;color:#333;border-radius:16px;padding:14px 28px;font-weight:900;font-size:18px;box-shadow:0 8px 25px rgba(255,215,0,.4);">🚚 توصيل مجاني</div>
+        <a href="https://wa.me/201284756252" target="_blank" style="color:rgba(255,255,255,.8);font-size:13px;font-weight:700;text-decoration:none;">اطلب الآن عبر واتساب ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BEST SELLERS ======= -->
+<section id="bestsellers" style="background:#f8f8f8;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;">
+      <div class="reveal">
+        <h2 class="stitle" style="font-size:2.2rem;">الأكثر مبيعاً ⭐</h2>
+        <p style="color:#888;font-weight:600;margin-top:18px;">المنتجات المفضلة لعملاء تاليا</p>
+      </div>
+      <div id="filterTabs" class="chips reveal"></div>
+    </div>
+    <div id="prodsGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;"></div>
+    <div style="text-align:center;margin-top:32px;">
+      <button onclick="loadMore()" class="btn-p" style="padding:14px 36px;font-size:15px;" id="loadMoreBtn">عرض المزيد ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FRESH SECTION ======= -->
+<section id="fresh" style="background:#fff;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="stitle" style="font-size:2.2rem;">طازج يومياً 🌿</h2>
+      <p style="color:#888;font-weight:600;margin-top:18px;">خضروات وفاكهة ولحوم طازجة تصلنا كل يوم من المزارع مباشرةً</p>
+    </div>
+    <div id="freshGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;"></div>
+  </div>
+</section>
+
+<!-- ======= DEALS OF THE DAY ======= -->
+<section id="deals" style="background:#fffde7;padding:64px 0;border-top:3px solid var(--y);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="stitle" style="font-size:2.2rem;color:var(--yd);">صفقات اليوم 💰</h2>
+      <p style="color:#888;font-weight:600;margin-top:18px;">أقل الأسعار في المنزلة - عروض لا تتكرر!</p>
+    </div>
+    <div id="dealsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;"></div>
+  </div>
+</section>
+
+<!-- ======= POPULAR CATEGORIES FULL ======= -->
+<section style="background:#fff;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="stitle" style="font-size:2.2rem;">أقسام تاليا الكاملة</h2>
+      <p style="color:#888;font-weight:600;margin-top:18px;">كل ما يحتاجه بيتك في مكان واحد</p>
+    </div>
+    <div id="popCatsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;"></div>
+  </div>
+</section>
+
+<!-- ======= ABOUT ======= -->
+<section id="about" style="background:linear-gradient(135deg,#f8f0ff,#fffde7);padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;" class="about-grid">
+      <div class="reveal">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:var(--pl);padding:8px 16px;border-radius:50px;font-size:12px;font-weight:800;color:var(--pd);margin-bottom:20px;">ℹ️ عن هايبر وماركت تاليا</div>
+        <h2 style="font-size:2.2rem;font-weight:900;color:var(--pd);margin-bottom:16px;line-height:1.3;">تاليا.. أكثر من مجرد<br><span style="color:var(--yd);">سوبر ماركت!</span></h2>
+        <p style="color:#666;line-height:1.9;font-weight:600;margin-bottom:16px;font-size:15px;">هايبر وماركت تاليا هو وجهتك الأولى للتسوق في المنزلة دقهلية. نقدم لك أجود المنتجات بأفضل الأسعار، مع تشكيلة واسعة تشمل كل ما يحتاجه بيتك من خضروات وفاكهة طازجة، ولحوم ودواجن، وألبان وأجبان، ومخبوزات، وبقالة، ومواد تنظيف.</p>
+        <p style="color:#666;line-height:1.9;font-weight:600;margin-bottom:24px;font-size:15px;">نحرص على تقديم تجربة تسوق ممتعة ومريحة مع ضمان جودة جميع المنتجات. شعارنا الدائم: <strong style="color:var(--pd);">"تاليا حاجة حلوة في كل بيت"</strong></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;">
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">✅</div><div style="font-weight:800;font-size:13px;color:#333;">منتجات طازجة يومياً</div></div>
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">💰</div><div style="font-weight:800;font-size:13px;color:#333;">أسعار تنافسية</div></div>
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">🚚</div><div style="font-weight:800;font-size:13px;color:#333;">توصيل سريع 30 دقيقة</div></div>
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">🌟</div><div style="font-weight:800;font-size:13px;color:#333;">خدمة عملاء ممتازة</div></div>
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">🔄</div><div style="font-weight:800;font-size:13px;color:#333;">استرداد وضمان</div></div>
+          <div style="padding:14px;background:#fff;border-radius:16px;border:1.5px solid var(--pl);"><div style="font-size:20px;margin-bottom:6px;">📱</div><div style="font-weight:800;font-size:13px;color:#333;">طلب عبر واتساب</div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="tel:01284756252" class="btn-p" style="padding:14px 24px;font-size:14px;text-decoration:none;border-radius:16px;">📞 اتصل الآن</a>
+          <a href="https://wa.me/201284756252" target="_blank" class="btn-g" style="padding:14px 24px;font-size:14px;text-decoration:none;border-radius:16px;">💬 واتساب</a>
+        </div>
+      </div>
+      <!-- Image collage -->
+      <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;height:420px;">
+        <div class="imgw" style="border-radius:24px;overflow:hidden;grid-row:span 2;"><img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?w=500&q=80" alt="متجر" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="imgw" style="border-radius:24px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80" alt="خضار" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="imgw" style="border-radius:24px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&q=80" alt="ألبان" style="width:100%;height:100%;object-fit:cover;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DELIVERY ======= -->
+<section style="padding:64px 0;background:linear-gradient(135deg,var(--pp),var(--p));">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;">
+      <h2 style="font-size:2.2rem;font-weight:900;color:#fff;margin-bottom:10px;">خدمة التوصيل السريع 🚚</h2>
+      <p style="color:rgba(255,255,255,.75);font-weight:600;">نوصل لباب بيتك في أقل من ساعة!</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;" id="delivGrid"></div>
+    <div style="text-align:center;">
+      <a href="https://wa.me/201284756252?text=مرحباً، أريد طلب التوصيل من هايبر وماركت تاليا" target="_blank" class="btn-y" style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;font-size:16px;border-radius:18px;text-decoration:none;box-shadow:0 10px 30px rgba(255,215,0,.4);">
+        <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        اطلب عبر واتساب الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TESTIMONIALS ======= -->
+<section style="background:#f8f8f8;padding:64px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="stitle" style="font-size:2.2rem;">آراء عملائنا 💬</h2>
+      <p style="color:#888;font-weight:600;margin-top:18px;">أكثر من 7000 عميل سعيد بخدمة تاليا</p>
+    </div>
+    <div id="testsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;"></div>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section id="contact" style="background:#fff;padding:64px 0;">
+  <div style="max-width:800px;margin:0 auto;padding:0 20px;text-align:center;">
+    <div class="reveal">
+      <h2 style="font-size:2.2rem;font-weight:900;color:var(--pd);margin-bottom:40px;">تواصل معنا 📍</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;">
+        <div style="padding:24px 16px;border-radius:24px;border:2px solid var(--pl);background:#faf5ff;transition:all .3s;" onmouseover="this.style.borderColor='var(--p)'" onmouseout="this.style.borderColor='var(--pl)'">
+          <div style="font-size:40px;margin-bottom:12px;">📞</div>
+          <div style="font-weight:800;color:#555;margin-bottom:6px;font-size:13px;">اتصل بنا</div>
+          <a href="tel:01284756252" style="font-weight:900;font-size:20px;color:var(--pd);text-decoration:none;">01284756252</a>
+        </div>
+        <div style="padding:24px 16px;border-radius:24px;border:2px solid var(--pl);background:#faf5ff;transition:all .3s;" onmouseover="this.style.borderColor='var(--p)'" onmouseout="this.style.borderColor='var(--pl)'">
+          <div style="font-size:40px;margin-bottom:12px;">📍</div>
+          <div style="font-weight:800;color:#555;margin-bottom:6px;font-size:13px;">العنوان</div>
+          <p style="font-weight:700;color:#333;font-size:13px;line-height:1.7;">المنزلة دقهلية<br>بجوار مسجد الجرايحي<br>خلف صيدلية مصباح</p>
+        </div>
+        <div style="padding:24px 16px;border-radius:24px;border:2px solid var(--pl);background:#faf5ff;transition:all .3s;" onmouseover="this.style.borderColor='var(--p)'" onmouseout="this.style.borderColor='var(--pl)'">
+          <div style="font-size:40px;margin-bottom:12px;">⏰</div>
+          <div style="font-weight:800;color:#555;margin-bottom:6px;font-size:13px;">أوقات العمل</div>
+          <p style="font-weight:700;color:#333;font-size:13px;line-height:1.7;">كل أيام الأسبوع<br>من 8 صباحاً<br>حتى 12 منتصف الليل</p>
+        </div>
+      </div>
+      <a href="https://wa.me/201284756252?text=مرحباً هايبر وماركت تاليا، أريد التواصل معكم" target="_blank" class="btn-g" style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;font-size:16px;border-radius:18px;text-decoration:none;">
+        <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ابدأ المحادثة الآن
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer" style="padding-top:64px;padding-bottom:28px;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;">
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:48px;height:48px;background:var(--y);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#333;">ت</div>
+          <div>
+            <div style="font-weight:900;font-size:18px;color:#fff;">هايبر وماركت تاليا</div>
+            <div style="font-size:11px;font-weight:700;color:var(--y);">تاليا حاجة حلوة في كل بيت</div>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,.55);font-size:13px;line-height:1.8;font-weight:600;margin-bottom:20px;">وجهتك الأولى للتسوق في المنزلة دقهلية. أجود المنتجات بأفضل الأسعار مع خدمة عملاء ممتازة.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="https://wa.me/201284756252" target="_blank" style="width:38px;height:38px;background:#25D366;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:16px;">
+            <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="tel:01284756252" style="width:38px;height:38px;background:var(--p);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:16px;">📞</a>
+        </div>
+      </div>
+      <!-- Quick links -->
+      <div>
+        <h4 style="font-weight:900;color:var(--y);font-size:15px;margin-bottom:16px;">روابط سريعة</h4>
+        <ul style="list-style:none;space-y:8px;">
+          <li style="margin-bottom:10px;"><a href="#home" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🏠 الرئيسية</a></li>
+          <li style="margin-bottom:10px;"><a href="#offers" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🔥 العروض الأسبوعية</a></li>
+          <li style="margin-bottom:10px;"><a href="#bestsellers" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">⭐ الأكثر مبيعاً</a></li>
+          <li style="margin-bottom:10px;"><a href="#fresh" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🥬 طازج يومياً</a></li>
+          <li style="margin-bottom:10px;"><a href="#deals" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">💰 صفقات اليوم</a></li>
+          <li style="margin-bottom:10px;"><a href="#about" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;font-weight:600;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">ℹ️ عن تاليا</a></li>
+        </ul>
+      </div>
+      <!-- Categories -->
+      <div>
+        <h4 style="font-weight:900;color:var(--y);font-size:15px;margin-bottom:16px;">أقسامنا</h4>
+        <ul style="list-style:none;">
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🥦 خضروات وفاكهة</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🥩 لحوم ودواجن</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🥛 ألبان وأجبان</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🍞 مخبوزات وحلويات</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🧴 مواد تنظيف</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🥫 بقالة ومعلبات</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🧊 مجمدات</li>
+          <li style="margin-bottom:10px;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;cursor:pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255,255,255,.6)'">🍫 شوكولاتة وحلوى</li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div>
+        <h4 style="font-weight:900;color:var(--y);font-size:15px;margin-bottom:16px;">تواصل معنا</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <span style="font-size:16px;margin-top:2px;">📍</span>
+            <span style="color:rgba(255,255,255,.6);font-size:13px;font-weight:600;line-height:1.7;">المنزلة دقهلية<br>بجوار مسجد الجرايحي<br>خلف صيدلية مصباح</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:16px;">📞</span>
+            <a href="tel:01284756252" style="color:var(--y);font-weight:900;font-size:15px;text-decoration:none;">01284756252</a>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:16px;">⏰</span>
+            <span style="color:rgba(255,255,255,.6);font-size:13px;font-weight:600;">8ص - 12م · كل الأيام</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="font-weight:800;color:rgba(255,255,255,.7);font-size:12px;margin-bottom:10px;">وسائل الدفع المقبولة:</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;">💵 نقداً</span>
+            <span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;">💳 فيزا</span>
+            <span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;">📱 فودافون كاش</span>
+            <span style="background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;">💰 إنستاباي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <p style="color:rgba(255,255,255,.4);font-size:12px;font-weight:600;">© 2025 هايبر وماركت تاليا · جميع الحقوق محفوظة</p>
+      <p style="color:rgba(255,255,255,.4);font-size:12px;font-weight:600;">صُنع بـ ❤️ للمنزلة دقهلية</p>
+      <p style="color:rgba(255,255,255,.4);font-size:12px;font-weight:600;">اشترِ أكثر ووفر أكثر 🛒</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/201284756252?text=مرحباً هايبر وماركت تاليا، أريد الطلب" target="_blank" class="wa" title="واتساب">
+  <div class="wa-ping"></div>
+  <svg style="width:34px;height:34px;color:#fff;position:relative;z-index:1;" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ===================== ALL DATA =====================
+const CATEGORIES = [
+  {id:'all',name:'الكل',img:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&q=80',color:'#f0e5f5',border:'#9C27B0',count:600},
+  {id:'veg',name:'مشروبات ساخنة',img:'https://static.vecteezy.com/system/resources/previews/007/341/317/non_2x/hot-drink-logo-free-vector.jpg',color:'#e8f5e9',border:'#27b040',count:95},
+  {id:'meat',name:'  بسكويت',img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=200&q=80',color:'#ffebee',border:'#f44336',count:52},
+  {id:'dairy',name:'ألبان وجبنة',img:'https://foodsconsultancy.com/wp-content/uploads/2024/08/fresh-dairy-products-with-rural-agriculture-background-farm-table-concept_1061358-156975.jpg.webp',color:'#e3f2fd',border:'#2196f3',count:68},
+  {id:'bakery',name:'بوقليات',img:'https://smesworld.com/public/media/blog/625faec9f225a.jpg',color:'#fff3e0',border:'#ff9800',count:45},
+  {id:'grocery',name:'بقالة ',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&q=80',color:'#f3e5f5',border:'#9C27B0',count:130},
+  {id:'grocery',name:'معلبات ',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D9%85%D8%B9%D9%84%D8%A8%D8%A7%D8%AA_20251015151720.png',color:'#f3e5f5',border:'#9C27B0',count:130},
+  {id:'cleaning',name:'منظفات ومستلزمات',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrOu7tUm023TT0nEest4Pc8kcO9F3rO2FXhD_TTWbEMiU98fm4UG3zQn1m&s=10',color:'#e0f2f1',border:'#009688',count:62},
+  {id:'frozen',name:'مجمدات',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D9%85%D8%AC%D9%85%D8%AF%D8%A7%D8%AA_20251015151823.png',color:'#e8eaf6',border:'#3f51b5',count:38},
+  {id:'beverages',name:'مشروبات وعصائر',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8F4ec7lIRn_z8o3Fpo-0Iemj-34pbieD9oZ9pC0TGFldRu3xaSSXH4YWp&s=10',color:'#fff8e1',border:'#ffc107',count:55},
+  {id:'snacks',name:'سناكس وشيبس',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0foBBE9_VA3ZAJLiibpK-_pxgK4BfNLwt9h13xXKuxfmRGT9l-LEP3nRH&s=10',color:'#fce4ec',border:'#e91e63',count:70},
+  {id:'baby',name:'مستلزمات الأطفال',img:'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=200&q=80',color:'#f3e5f5',border:'#ab47bc',count:40},
+  {id:'personal',name:' شيكولاتات',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8IDtdwxs3ZVieLythZH2kk8OVXANFNcb2vz0xq0PHh1zgilZI-9_XEsoC&s=10',color:'#e0f7fa',border:'#00bcd4',count:55},
+  {id:'personal',name:' منتجات سريعة التحضير',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1_20251015152005.png',color:'#e0f7fa',border:'#00bcd4',count:55},
+  {id:'personal',name:'ايس كريم',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D9%83%D9%88%D9%86%D9%88%20%D9%88%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.png',color:'#e0f7fa',border:'#00bcd4',count:55},
+  {id:'personal',name:' مخبوزات وحلويات',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA_20251015151532.png',color:'#e0f7fa',border:'#00bcd4',count:55},
+  {id:'personal',name:'  ورقيات',img:'https://market.hypermousa.com/elslam/modules/tvcmscategoryslider/views/img/%D9%88%D8%B1%D9%82%D9%8A%D8%A7%D8%AA_20251015152437.png',color:'#e0f7fa',border:'#00bcd4',count:55},
+];
+
+const PRODUCTS = [
+  // مشروبات ساخنة
+  {id:1,name:'قهوة طازجة',cat:'veg',price:15,old:20,unit:'كيلو',rating:4.8,rev:312,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdeOrIBacYDpi-829ecYdXqCVg-Yp2ccB4QA&s',badge:'طازج',disc:33,fresh:true},
+  {id:2,name:'شاي أخضر',cat:'veg',price:10,old:15,unit:'كيلو',rating:4.9,rev:189,img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=350&q=80',badge:'عرض',disc:25,fresh:true},
+  {id:3,name:'شاي أزرق',cat:'veg',price:12,old:18,unit:'كيلو',rating:4.7,rev:145,img:'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=350&q=80',badge:'طازج',disc:25,fresh:true},
+  {id:4,name:'شاي أحمر',cat:'veg',price:18,old:25,unit:'كيلو',rating:4.8,rev:220,img:'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=350&q=80',badge:'موسمي',disc:27,fresh:true},
+  {id:5,name:'شاي أبيض',cat:'veg',price:16,old:22,unit:'كيلو',rating:4.9,rev:98,img:'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=350&q=80',badge:'موسمي',disc:29,fresh:true},
+  {id:6,name:'برتقال بلدي',cat:'veg',price:12,old:16,unit:'كيلو',rating:4.7,rev:167,img:'https://images.unsplash.com/photo-1547514701-42782101795e?w=350&q=80',badge:'طازج',disc:25,fresh:true},
+  {id:7,name:'بطاطس مصرية',cat:'veg',price:7,old:10,unit:'كيلو',rating:4.6,rev:234,img:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=350&q=80',badge:'طازج',disc:30,fresh:true},
+  {id:8,name:'بصل أبيض',cat:'veg',price:5,old:7,unit:'كيلو',rating:4.5,rev:189,img:'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=350&q=80',badge:'',disc:28,fresh:false},
+  {id:9,name:'ثوم مصري',cat:'veg',price:30,old:40,unit:'كيلو',rating:4.8,rev:112,img:'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=350&q=80',badge:'طازج',disc:25,fresh:false},
+  {id:10,name:'فلفل ملون مشكل',cat:'veg',price:20,old:28,unit:'كيلو',rating:4.7,rev:88,img:'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=350&q=80',badge:'طازج',disc:28,fresh:true},
+  {id:11,name:'عنب أحمر',cat:'veg',price:28,old:38,unit:'كيلو',rating:4.9,rev:76,img:'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=350&q=80',badge:'موسمي',disc:26,fresh:true},
+  {id:12,name:'مانجو فاخرة',cat:'veg',price:35,old:50,unit:'كيلو',rating:5.0,rev:143,img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=350&q=80',badge:'موسمي',disc:30,fresh:true},
+  {id:13,name:'ليمون بلدي',cat:'veg',price:15,old:20,unit:'كيلو',rating:4.6,rev:201,img:'https://images.unsplash.com/photo-1590502593747-42a996133562?w=350&q=80',badge:'طازج',disc:25,fresh:false},
+  {id:14,name:'بروكلي طازج',cat:'veg',price:18,old:25,unit:'كيلو',rating:4.7,rev:65,img:'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=350&q=80',badge:'طازج',disc:28,fresh:true},
+  {id:15,name:'جزر طازج',cat:'veg',price:8,old:12,unit:'كيلو',rating:4.6,rev:178,img:'https://images.unsplash.com/photo-1447175008436-054170c2e979?w=350&q=80',badge:'طازج',disc:33,fresh:true},
+  // لحوم ودواجن
+  {id:16,name:'دجاج طازج كامل',cat:'meat',price:55,old:70,unit:'كيلو',rating:4.8,rev:289,img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=350&q=80',badge:'طازج',disc:21,fresh:true},
+  {id:17,name:'لحم بقري طازج',cat:'meat',price:120,old:150,unit:'كيلو',rating:4.9,rev:167,img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=350&q=80',badge:'طازج',disc:20,fresh:true},
+  {id:18,name:'صدر دجاج مفلط',cat:'meat',price:70,old:90,unit:'كيلو',rating:4.8,rev:212,img:'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=350&q=80',badge:'طازج',disc:22,fresh:true},
+  {id:19,name:'لحم ضأن طازج',cat:'meat',price:180,old:220,unit:'كيلو',rating:4.9,rev:98,img:'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=350&q=80',badge:'طازج',disc:18,fresh:true},
+  {id:20,name:'كبدة بلدي',cat:'meat',price:45,old:60,unit:'كيلو',rating:4.6,rev:134,img:'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=350&q=80',badge:'طازج',disc:25,fresh:true},
+  {id:21,name:'أسماك بلطي طازج',cat:'meat',price:50,old:70,unit:'كيلو',rating:4.7,rev:156,img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=350&q=80',badge:'طازج',disc:28,fresh:true},
+  {id:22,name:'جمبري كبير طازج',cat:'meat',price:160,old:200,unit:'كيلو',rating:4.9,rev:78,img:'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=350&q=80',badge:'طازج',disc:20,fresh:true},
+  // ألبان وأجبان
+  {id:23,name:'لبن كاملة الدسم',cat:'dairy',price:22,old:28,unit:'لتر',rating:4.7,rev:345,img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=350&q=80',badge:'طازج',disc:21,fresh:true},
+  {id:24,name:'بيض بلدي 30 حبة',cat:'dairy',price:72,old:90,unit:'كرتونة',rating:4.9,rev:512,img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=350&q=80',badge:'عرض',disc:20,fresh:true},
+  {id:25,name:'جبنة بيضاء مصرية',cat:'dairy',price:38,old:50,unit:'250 جم',rating:4.8,rev:267,img:'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=350&q=80',badge:'',disc:24,fresh:true},
+  {id:26,name:'زبادي طازج',cat:'dairy',price:6,old:8,unit:'كوب',rating:4.7,rev:398,img:'https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=350&q=80',badge:'طازج',disc:25,fresh:true},
+  {id:27,name:'جبنة رومي',cat:'dairy',price:90,old:110,unit:'كيلو',rating:4.9,rev:178,img:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=350&q=80',badge:'',disc:18,fresh:false},
+  {id:28,name:'قشطة طازجة',cat:'dairy',price:15,old:20,unit:'كوب',rating:4.8,rev:145,img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=350&q=80',badge:'طازج',disc:25,fresh:true},
+  {id:29,name:'زبدة غير مملحة',cat:'dairy',price:28,old:35,unit:'200 جم',rating:4.7,rev:201,img:'https://images.unsplash.com/photo-1589985270958-bf087b26b91a?w=350&q=80',badge:'',disc:20,fresh:false},
+  // مخبوزات وحلويات
+  {id:30,name:'عيش بلدي طازج',cat:'bakery',price:1,old:null,unit:'رغيف',rating:4.9,rev:789,img:'https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?w=350&q=80',badge:'طازج',disc:0,fresh:true},
+  {id:31,name:'كيكة إسفنجية',cat:'bakery',price:45,old:60,unit:'قطعة',rating:4.8,rev:167,img:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:32,name:'كعك بالسمسم',cat:'bakery',price:25,old:32,unit:'كيلو',rating:4.7,rev:234,img:'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=350&q=80',badge:'',disc:22,fresh:false},
+  {id:33,name:'بسكويت بتي فور',cat:'bakery',price:35,old:45,unit:'علبة',rating:4.6,rev:178,img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=350&q=80',badge:'',disc:22,fresh:false},
+  {id:34,name:'شوكولاتة ريتز كاكاو',cat:'bakery',price:18,old:24,unit:'علبة',rating:4.8,rev:312,img:'https://images.unsplash.com/photo-1511381939415-e44015466834?w=350&q=80',badge:'عرض',disc:25,fresh:false},
+  {id:35,name:'حلاوة طحينية',cat:'bakery',price:28,old:35,unit:'250 جم',rating:4.7,rev:145,img:'https://images.unsplash.com/photo-1606836576983-8b458e75221d?w=350&q=80',badge:'',disc:20,fresh:false},
+  // بقالة ومعلبات
+  {id:36,name:'أرز مصري بسمتي',cat:'grocery',price:28,old:38,unit:'كيلو',rating:4.7,rev:456,img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=350&q=80',badge:'',disc:26,fresh:false},
+  {id:37,name:'زيت عباد الشمس',cat:'grocery',price:85,old:110,unit:'لتر',rating:4.6,rev:312,img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=350&q=80',badge:'عرض',disc:23,fresh:false},
+  {id:38,name:'سكر أبيض',cat:'grocery',price:35,old:45,unit:'كيلو',rating:4.7,rev:389,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=350&q=80',badge:'',disc:22,fresh:false},
+  {id:39,name:'مكرونة سباغيتي',cat:'grocery',price:12,old:16,unit:'500 جم',rating:4.6,rev:267,img:'https://images.unsplash.com/photo-1612927601601-6638404737ce?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:40,name:'عدس أحمر',cat:'grocery',price:20,old:28,unit:'كيلو',rating:4.7,rev:178,img:'https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=350&q=80',badge:'',disc:28,fresh:false},
+  {id:41,name:'فول مدمس معلب',cat:'grocery',price:8,old:10,unit:'علبة',rating:4.8,rev:456,img:'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=350&q=80',badge:'',disc:20,fresh:false},
+  {id:42,name:'طحينة فاخرة',cat:'grocery',price:32,old:42,unit:'250 جم',rating:4.8,rev:198,img:'https://images.unsplash.com/photo-1604423043492-41ce0f03a3c8?w=350&q=80',badge:'',disc:24,fresh:false},
+  {id:43,name:'ملح بحري',cat:'grocery',price:5,old:7,unit:'كيلو',rating:4.5,rev:234,img:'https://images.unsplash.com/photo-1566978666573-1a73eee13b72?w=350&q=80',badge:'',disc:28,fresh:false},
+  {id:44,name:'صلصة طماطم',cat:'grocery',price:10,old:14,unit:'500 جم',rating:4.6,rev:312,img:'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=350&q=80',badge:'',disc:28,fresh:false},
+  {id:45,name:'خل أبيض',cat:'grocery',price:8,old:12,unit:'لتر',rating:4.5,rev:145,img:'https://images.unsplash.com/photo-1558642891-54be180ea339?w=350&q=80',badge:'',disc:33,fresh:false},
+  // منظفات
+  {id:46,name:'مسحوق تايد أوماتيك',cat:'cleaning',price:85,old:110,unit:'3 كيلو',rating:4.8,rev:389,img:'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=350&q=80',badge:'عرض',disc:23,fresh:false},
+  {id:47,name:'فيري سائل جلي',cat:'cleaning',price:22,old:30,unit:'لتر',rating:4.7,rev:267,img:'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=350&q=80',badge:'',disc:27,fresh:false},
+  {id:48,name:'محلول ديتول',cat:'cleaning',price:35,old:45,unit:'500 مل',rating:4.9,rev:312,img:'https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=350&q=80',badge:'',disc:22,fresh:false},
+  {id:49,name:'كلور مبيض',cat:'cleaning',price:12,old:16,unit:'لتر',rating:4.6,rev:198,img:'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:50,name:'مسحوق جلي أوتوماتيك',cat:'cleaning',price:65,old:85,unit:'2 كيلو',rating:4.7,rev:178,img:'https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=350&q=80',badge:'',disc:24,fresh:false},
+  // مشروبات
+  {id:51,name:'عصير برتقال طبيعي',cat:'beverages',price:18,old:25,unit:'لتر',rating:4.8,rev:234,img:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=350&q=80',badge:'طازج',disc:28,fresh:true},
+  {id:52,name:'ماء معدني',cat:'beverages',price:3,old:4,unit:'لتر',rating:4.6,rev:567,img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:53,name:'شاي أحمر فاخر',cat:'beverages',price:28,old:38,unit:'100 كيس',rating:4.8,rev:345,img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=350&q=80',badge:'',disc:26,fresh:false},
+  {id:54,name:'نسكافيه كلاسيك',cat:'beverages',price:65,old:85,unit:'200 جم',rating:4.9,rev:289,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=350&q=80',badge:'',disc:24,fresh:false},
+  {id:55,name:'عصير مانجو طبيعي',cat:'beverages',price:15,old:20,unit:'250 مل',rating:4.7,rev:198,img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=350&q=80',badge:'',disc:25,fresh:false},
+  // سناكس
+  {id:56,name:'شيبس ليز',cat:'snacks',price:8,old:10,unit:'قطعة',rating:4.7,rev:456,img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=350&q=80',badge:'',disc:20,fresh:false},
+  {id:57,name:'شوكولاتة كيت كات',cat:'snacks',price:12,old:16,unit:'قطعة',rating:4.9,rev:389,img:'https://images.unsplash.com/photo-1548907040-4baa42d10919?w=350&q=80',badge:'عرض',disc:25,fresh:false},
+  {id:58,name:'بسكويت أوريو',cat:'snacks',price:14,old:18,unit:'علبة',rating:4.8,rev:312,img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=350&q=80',badge:'',disc:22,fresh:false},
+  {id:59,name:'لوز مملح',cat:'snacks',price:45,old:60,unit:'250 جم',rating:4.7,rev:145,img:'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:60,name:'حلاوة مصرية',cat:'snacks',price:12,old:16,unit:'قطعة',rating:4.6,rev:267,img:'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=350&q=80',badge:'',disc:25,fresh:false},
+  // مجمدات
+  {id:61,name:'بازلاء مجمدة',cat:'frozen',price:20,old:28,unit:'500 جم',rating:4.6,rev:156,img:'https://images.unsplash.com/photo-1621149437156-9e9d57b0b8e4?w=350&q=80',badge:'',disc:28,fresh:false},
+  {id:62,name:'فراخ مجمدة',cat:'frozen',price:48,old:65,unit:'كيلو',rating:4.7,rev:201,img:'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=350&q=80',badge:'',disc:26,fresh:false},
+  {id:63,name:'أصابع سمك',cat:'frozen',price:38,old:50,unit:'400 جم',rating:4.6,rev:134,img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=350&q=80',badge:'',disc:24,fresh:false},
+  // مستلزمات أطفال
+  {id:64,name:'حفاضات باميرز',cat:'baby',price:85,old:110,unit:'علبة',rating:4.9,rev:345,img:'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=350&q=80',badge:'عرض',disc:23,fresh:false},
+  {id:65,name:'شامبو جونسون للأطفال',cat:'baby',price:35,old:45,unit:'200 مل',rating:4.8,rev:267,img:'https://images.unsplash.com/photo-1556228578-dd539282b964?w=350&q=80',badge:'',disc:22,fresh:false},
+  // عناية شخصية
+  {id:66,name:'صابون لوكس',cat:'personal',price:12,old:16,unit:'قطعة',rating:4.7,rev:389,img:'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=350&q=80',badge:'',disc:25,fresh:false},
+  {id:67,name:'شامبو هيد آند شولدرز',cat:'personal',price:55,old:72,unit:'400 مل',rating:4.8,rev:312,img:'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=350&q=80',badge:'',disc:24,fresh:false},
+  {id:68,name:'كريم نيفيا',cat:'personal',price:28,old:38,unit:'150 مل',rating:4.7,rev:234,img:'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=350&q=80',badge:'',disc:26,fresh:false},
+];
+
+const OFFERS = [
+  {id:201,name:'سلة الخضار الأسبوعية',desc:'طماطم 2 كيلو + بطاطس 2 كيلو + خيار 1 كيلو + بصل 1 كيلو',price:40,old:75,disc:47,img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80',tag:'الأوفر'},
+  {id:202,name:'عرض الألبان الكامل',desc:'لبن لتر + جبنة بيضاء + زبادي 4 كوب + قشطة',price:65,old:105,disc:38,img:'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&q=80',tag:'عرض العائلة'},
+  {id:203,name:'30 بيضة بلدي طازجة',desc:'بيض بلدي طازج مباشرة من المزرعة يومياً',price:68,old:100,disc:32,img:'https://images.unsplash.com/photo-1518569656558-1f25e69d2fd4?w=400&q=80',tag:'طازج يومي'},
+  {id:204,name:'باكت التنظيف الشامل',desc:'تايد 3 كيلو + فيري لتر + ديتول + مبيض كلور',price:110,old:175,disc:37,img:'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80',tag:'توفير كبير'},
+  {id:205,name:'عرض الدجاج الطازج',desc:'2 كيلو دجاج كامل طازج ذبح يومي',price:95,old:140,disc:32,img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=400&q=80',tag:'ذبح يومي'},
+  {id:206,name:'كرتونة المشروبات',desc:'6 مياه معدنية + 4 عصير مشكل + 2 شاي بارد',price:45,old:75,disc:40,img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80',tag:'عرض خاص'},
+  {id:207,name:'سلة الفاكهة الطازجة',desc:'موز + تفاح + برتقال + فراولة (مجموع 5 كيلو)',price:80,old:125,disc:36,img:'https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?w=400&q=80',tag:'موسمي'},
+  {id:208,name:'عرض البقالة الأساسية',desc:'أرز 2 كيلو + سكر 2 كيلو + زيت لتر + مكرونة',price:130,old:200,disc:35,img:'https://images.unsplash.com/photo-1604604994333-f1b0e9471186?w=400&q=80',tag:'أساسيات البيت'},
+];
+
+const DEALS = [
+  {id:301,name:'عرض اللحوم الطازجة',desc:'لحم بقري + دجاج كامل + كبدة بلدي',price:250,old:350,disc:29,img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80',tag:'ذبح يومي'},
+  {id:302,name:'سلة الخضار والفواكه',desc:'طماطم + بطاطس + خيار + بصل + فواكه موسمية',price:90,old:150,disc:40,img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80',tag:'طازج يومياً'},
+  {id:303,name:'باكت الألبان الكامل',desc:'لبن كامل الدسم + جبنة بيضاء + زبادي + قشطة',price:75,old:120,disc:38,img:'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&q=80',tag:'عرض العائلة'},
+  {id:304,name:'كرتونة المشروبات المنعشة',desc:'مياه معدنية + عصائر طبيعية + شاي بارد',price:60,old:100,disc:40,img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80',tag:'متنوع ومنعش'},
+  {id:305,name:'سلة الحلويات والمخبوزات',desc:'عيش طازج من الفرن + بسكويت + كيك + شوكولاتة',price:85,old:130,disc:35,img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80',tag:'طازج من الفرن'},
+  {id:306,name:'باكت التنظيف الشامل',desc:'تايد 3 كيلو + فيري لتر + ديتول + مبيض كلور',price:110,old:175,disc:37,img:'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80',tag:'توفير كبير'},
+  {id:307,name:'عرض السناكس والحلوى',desc:'شيبس + شوكولاتة + بسكويت + مكسرات',price:70,old:110,disc:36,img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80',tag:'تشكيلة واسعة'},
+  {id:308,name:'سلة العناية الشخصية',desc:'صابون + شامبو + كريمات + معقمات',price:90,old:140,disc:36,img:'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=400&q=80',tag:'عناية متكاملة'},
+];
+
+const POPULAR_CATS = [
+  {name:'خضروات وفاكهة طازجة',desc:'مباشرة من المزارع المصرية — طازجة كل يوم',img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80',tag:'طازج يومياً 🌱',cat:'veg'},
+  {name:'بسكويت',desc:'ذبح يومي مع ضمان أعلى معايير الجودة والنظافة',img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600&q=80',tag:'ذبح يومي 🥩',cat:'meat'},
+  {name:'ألبان وأجبان',desc:'تشكيلة واسعة من منتجات الألبان الطازجة عالية الجودة',img:'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&q=80',tag:'طازج كل يوم 🥛',cat:'dairy'},
+  {name:'مخبوزات وحلويات',desc:'عيش طازج من الفرن وحلويات شرقية لذيذة',img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80',tag:'طازج من الفرن 🍞',cat:'bakery'},
+  {name:'بقالة ومواد غذائية',desc:'أرز وسكر وزيت وكل الأساسيات بأفضل الأسعار',img:'https://images.unsplash.com/photo-1604604994333-f1b0e9471186?w=600&q=80',tag:'+130 منتج 🛒',cat:'grocery'},
+  {name:'مشروبات وعصائر',desc:'مياه معدنية وعصائر طبيعية وطاقة ومشروبات متنوعة',img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600&q=80',tag:'متنوع ومنعش 🧃',cat:'beverages'},
+  {name:'منظفات ومستلزمات',desc:'تايد وفيري وديتول وكل ما يحتاجه بيتك للنظافة',img:'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80',tag:'جودة مضمونة 🧴',cat:'cleaning'},
+  {name:'سناكس وحلوى',desc:'شيبس وشوكولاتة وبسكويت ومكسرات بأسعار رائعة',img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&q=80',tag:'تشكيلة واسعة 🍫',cat:'snacks'},
+  {name:'مستلزمات الأطفال والعناية',desc:'حفاضات وشامبو أطفال وكريمات عناية بالجسم',img:'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80',tag:'عناية متكاملة 👶',cat:'baby'},
+];
+
+const TESTIMONIALS = [
+  {name:'أم أحمد السيد',text:'تاليا من أحسن ماركتات المنزلة! الأسعار كويسة جداً والمنتجات طازجة دايماً. بتتعامل معاهم من سنتين وملقيتش حاجة تزعلني. أنصح الكل.',stars:5,loc:'المنزلة'},
+  {name:'محمد سامي عبدالله',text:'التوصيل كان بسرعة مش فضلتش نص ساعة وجاء طلبي. والأسعار أحسن من أي حتة تانية. الدجاج والخضار طازجين جداً. ربنا يديمهم.',stars:5,loc:'المنزلة'},
+  {name:'نانسي محمود',text:'جودة المنتجات ممتازة والمكان نضيف ومنظم. الشغل كله بضمير. اشتريت من تاليا خضار وفاكهة وكانت طازجة أوي. ماركت محترم جداً!',stars:5,loc:'المنزلة'},
+  {name:'عم حسن البيومي',text:'أسعار معقولة جداً مقارنة بأماكن تانية. الموظفين محترمين ومساعدين. المكان نظيف ومنظم. بجد تاليا حاجة حلوة في كل بيت!',stars:5,loc:'المنزلة'},
+  {name:'منى إبراهيم',text:'عملت أوردر على واتساب ووصلني في أقل من ساعة وكل حاجة تمام. الأسعار معلنة وواضحة مفيش أي مفاجآت. شكراً تاليا ❤️',stars:5,loc:'المنزلة'},
+  {name:'أحمد رمضان',text:'اشتريت لحمة وفراخ وكانت طازجة جداً وبسعر كويس. الوزن صح والخدمة ممتازة. هاكمل معاهم إن شاء الله دايماً.',stars:5,loc:'المنزلة'},
+];
+
+// ===================== STATE =====================
+let cart = {};
+let curFilter = 'all';
+let visible = 10;
+let allProds = [];
+
+function getProds() { return PRODUCTS; }
+
+// ===================== CART =====================
+function addToCart(id, name, price, img) {
+  if (cart[id]) cart[id].qty++;
+  else cart[id] = {id, name, price, img, qty: 1};
+  updateCart();
+  toast(`✅ أُضيف: ${name}`);
+  const b = document.getElementById('cbadge');
+  b.parentElement.style.animation = 'shake .5s ease';
+  setTimeout(() => b.parentElement.style.animation = '', 600);
+}
+
+function rmFromCart(id) { delete cart[id]; updateCart(); }
+
+function changeQty(id, d) {
+  if (!cart[id]) return;
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCart();
+}
+
+function clearCart() { cart = {}; updateCart(); }
+
+function updateCart() {
+  const items = Object.values(cart);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = items.reduce((s, i) => s + i.qty, 0);
+  const b = document.getElementById('cbadge');
+  if (count > 0) { b.textContent = count; b.style.display = 'flex'; }
+  else b.style.display = 'none';
+  document.getElementById('ctotal').textContent = total.toFixed(0) + ' ج.م';
+  document.getElementById('c-qty').textContent = count + ' منتجات';
+  document.getElementById('ccount-text').textContent = count + ' منتجات';
+  const ci = document.getElementById('citems');
+  const ce = document.getElementById('cempty');
+  const cf = document.getElementById('cfooter');
+  if (items.length === 0) {
+    ci.innerHTML = '';
+    ce.style.display = 'flex';
+    cf.style.display = 'none';
+  } else {
+    ce.style.display = 'none';
+    cf.style.display = 'block';
+    ci.innerHTML = items.map(it => `
+      <div class="ci" style="display:flex;gap:10px;align-items:center;">
+        <img src="${it.img}" style="width:54px;height:54px;border-radius:14px;object-fit:cover;flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:800;font-size:13px;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.name}</div>
+          <div style="font-weight:900;font-size:14px;color:var(--pd);">${it.price} ج.م</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button onclick="changeQty(${it.id},-1)" style="width:28px;height:28px;border-radius:8px;border:1.5px solid #e5e7eb;background:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;">-</button>
+          <span style="font-weight:900;font-size:14px;min-width:20px;text-align:center;">${it.qty}</span>
+          <button onclick="changeQty(${it.id},1)" style="width:28px;height:28px;border-radius:8px;border:none;background:var(--p);color:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+          <button onclick="rmFromCart(${it.id})" style="width:28px;height:28px;border-radius:8px;border:none;background:#fee2e2;color:#ef4444;font-weight:900;font-size:12px;cursor:pointer;margin-right:4px;">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart() {
+  const s = document.getElementById('csidebar');
+  const ov = document.getElementById('overlay');
+  const isOpen = s.classList.contains('open');
+  if (isOpen) closeCart();
+  else { s.classList.add('open'); ov.classList.add('show'); document.body.style.overflow = 'hidden'; }
+}
+
+function closeCart() {
+  document.getElementById('csidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function closeAll() { closeCart(); closeQV(); }
+
+function checkout() {
+  if (!Object.keys(cart).length) {
+    toast('❌ السلة فارغة!');
+    return;
+  }
+  document.getElementById('customerModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCustomerModal() {
+  document.getElementById('customerModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function submitOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+
+  if (!name) {
+    toast('❌ يرجى إدخال الاسم', 2500);
+    return;
+  }
+  if (!phone || phone.length < 10) {
+    toast('❌ يرجى إدخال رقم تليفون صحيح', 2500);
+    return;
+  }
+
+  // بناء رسالة الواتساب
+  let orderText = `🛒 *طلب جديد من هايبر وماركت تاليا*\n\n`;
+  orderText += `👤 الاسم: *${name}*\n`;
+  orderText += `📱 التليفون: *${phone}*\n\n`;
+
+  let total = 0;
+  Object.values(cart).forEach(item => {
+    orderText += `• ${item.name} × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+    total += item.price * item.qty;
+  });
+
+  orderText += `\n──────────────────\n`;
+  orderText += `💰 الإجمالي: *${total} ج.م*\n`;
+  orderText += `📦 عدد المنتجات: ${Object.values(cart).reduce((a, b) => a + b.qty, 0)}\n\n`;
+  orderText += `📍 العنوان: المنزلة دقهلية - بجوار مسجد الجرايحي - خلف صيدلية مصباح\n`;
+  orderText += `⏰ يرجى تحديد التوقيت المناسب للتوصيل\n\n`;
+  orderText += `شكراً لثقتكم 💚`;
+
+  const whatsappURL = `https://wa.me/201284756252?text=${encodeURIComponent(orderText)}`;
+  
+  window.open(whatsappURL, '_blank');
+
+  toast('✅ تم إرسال الطلب إلى الواتساب!', 4000);
+
+  // تفريغ السلة وإغلاق كل شيء
+  cart = {};
+  updateCart();
+  closeCustomerModal();
+  closeCart();
+}
+function closeSuccess() { document.getElementById('smodal').classList.remove('show'); }
+
+// ===================== QUICK VIEW =====================
+function qv(id) {
+  const p = [...PRODUCTS, ...OFFERS, ...DEALS].find(x => x.id == id);
+  if (!p) return;
+  document.getElementById('qcontent').innerHTML = `
+    <div style="position:relative;">
+      <button onclick="closeQV()" style="position:absolute;top:12px;right:12px;z-index:10;width:36px;height:36px;background:rgba(255,255,255,.9);border:none;border-radius:12px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.15);">✕</button>
+      <img src="${p.img}" style="width:100%;height:240px;object-fit:cover;">
+      <div style="position:absolute;bottom:12px;right:12px;display:flex;gap:6px;">
+        ${p.disc > 0 ? `<span style="background:#ef4444;color:#fff;border-radius:20px;padding:4px 10px;font-weight:900;font-size:11px;">خصم ${p.disc}%</span>` : ''}
+        ${p.badge || p.tag ? `<span style="background:var(--p);color:#fff;border-radius:20px;padding:4px 10px;font-weight:900;font-size:11px;">${p.badge || p.tag}</span>` : ''}
+      </div>
+    </div>
+    <div style="padding:20px 24px 24px;">
+      <h3 style="font-weight:900;font-size:22px;color:#222;margin-bottom:8px;">${p.name}</h3>
+      ${p.desc ? `<p style="color:#888;font-size:13px;margin-bottom:12px;line-height:1.7;">${p.desc}</p>` : ''}
+      ${p.rating ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span style="color:#FFD700;font-size:14px;">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span><span style="color:#888;font-size:12px;font-weight:600;">${p.rating} (${p.rev} تقييم)</span></div>` : ''}
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <span style="font-weight:900;font-size:32px;color:var(--pd);">${p.price} <span style="font-size:16px;font-weight:700;">ج.م</span></span>
+        ${p.old ? `<span style="text-decoration:line-through;color:#bbb;font-size:16px;">${p.old} ج.م</span>` : ''}
+        ${p.disc > 0 ? `<span style="background:#fee2e2;color:#ef4444;border-radius:8px;padding:4px 8px;font-weight:900;font-size:12px;">وفر ${p.old - p.price} ج.م</span>` : ''}
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="addToCart(${p.id},'${p.name.replace(/'/g,"\\'")}',${p.price},'${p.img}');closeQV();" class="btn-p" style="flex:1;padding:14px;font-size:15px;">🛒 أضف للسلة</button>
+        <a href="https://wa.me/201284756252?text=أريد طلب: ${encodeURIComponent(p.name)} بسعر ${p.price} ج.م" target="_blank" class="btn-g" style="width:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:20px;text-decoration:none;flex-shrink:0;">
+          <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  `;
+  document.getElementById('qmodal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQV() { document.getElementById('qmodal').classList.remove('show'); document.body.style.overflow = ''; }
+
+// ===================== TOAST =====================
+function toast(msg, dur = 3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ===================== SEARCH =====================
+function doSearch(q) {
+  const dd = document.getElementById('sdrop');
+  if (!q || q.length < 2) { dd.classList.remove('show'); return; }
+  const res = getProds().filter(p => p.name.includes(q) || CATEGORIES.find(c => c.id === p.cat)?.name.includes(q));
+  if (!res.length) {
+    dd.innerHTML = `<div style="padding:16px;text-align:center;color:#888;font-size:13px;font-weight:600;">لا توجد نتائج لـ "${q}"</div>`;
+  } else {
+    dd.innerHTML = res.slice(0, 7).map(p => `
+      <div onclick="qv(${p.id});document.getElementById('sdrop').classList.remove('show');" style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .15s;border-bottom:1px solid #f9f5ff;" onmouseover="this.style.background='#faf5ff'" onmouseout="this.style.background='#fff'">
+        <img src="${p.img}" style="width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:800;font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+          <div style="font-weight:900;font-size:13px;color:var(--pd);">${p.price} ج.م / ${p.unit}</div>
+        </div>
+        ${p.disc > 0 ? `<span style="background:#fee2e2;color:#ef4444;border-radius:8px;padding:2px 8px;font-weight:900;font-size:11px;white-space:nowrap;">-${p.disc}%</span>` : ''}
+      </div>
+    `).join('') + `<div style="padding:10px 14px;text-align:center;background:#faf5ff;font-size:12px;font-weight:700;color:var(--p);cursor:pointer;" onclick="document.getElementById('sdrop').classList.remove('show')">عرض كل النتائج (${res.length})</div>`;
+  }
+  dd.classList.add('show');
+}
+document.addEventListener('click', e => { if (!e.target.closest('#sinput') && !e.target.closest('#sdrop')) document.getElementById('sdrop').classList.remove('show'); });
+
+// ===================== MOBILE MENU =====================
+function toggleMobile() {
+  const m = document.getElementById('mobnav');
+  const isOpen = m.style.maxHeight && m.style.maxHeight !== '0px';
+  m.style.maxHeight = isOpen ? '0px' : '400px';
+  m.style.display = 'block';
+}
+function closeMobile() { document.getElementById('mobnav').style.maxHeight = '0px'; }
+
+// ===================== RENDER FUNCTIONS =====================
+
+// Stats
+function renderStats() {
+  document.getElementById('statsGrid').innerHTML = [
+    {icon:'🛒',val:'+600',label:'منتج متاح'},
+    {icon:'😊',val:'+7000',label:'عميل سعيد'},
+    {icon:'⚡',val:'30 د',label:'متوسط التوصيل'},
+    {icon:'💎',val:'100%',label:'جودة مضمونة'},
+  ].map((s,i) => `
+    <div class="statcard" style="padding:24px;text-align:center;animation:fadeUp .6s ease ${i*.1}s both;">
+      <div style="font-size:40px;margin-bottom:10px;">${s.icon}</div>
+      <div style="font-weight:900;font-size:28px;color:var(--pd);margin-bottom:4px;">${s.val}</div>
+      <div style="color:#888;font-size:13px;font-weight:700;">${s.label}</div>
+    </div>
+  `).join('');
+}
+
+// Categories grid (12 cats)
+function renderCats() {
+  document.getElementById('catsGrid').innerHTML = CATEGORIES.slice(1).map((c,i) => `
+    <div onclick="filterProds('${c.id}');document.getElementById('bestsellers').scrollIntoView({behavior:'smooth'});"
+         style="border:2px solid ${c.border};border-radius:20px;overflow:hidden;cursor:pointer;transition:all .3s;animation:fadeUp .5s ease ${i*.05}s both;position:relative;"
+         onmouseover="this.style.transform='translateY(-6px) scale(1.03)';this.style.boxShadow='0 14px 35px rgba(0,0,0,.18)'"
+         onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="height:80px;overflow:hidden;">
+        <img src="${c.img}" alt="${c.name}"
+             style="width:100%;height:100%;object-fit:cover;transition:transform .4s;"
+             onmouseover="this.style.transform='scale(1.1)'"
+             onmouseout="this.style.transform='scale(1)'"
+             loading="lazy">
+      </div>
+      <div style="background:${c.color};padding:8px 6px;text-align:center;">
+        <div style="font-weight:900;font-size:11px;color:#333;margin-bottom:2px;line-height:1.3;">${c.name}</div>
+        <div style="font-size:10px;font-weight:700;color:${c.border};">${c.count} منتج</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Product card HTML
+function prodCard(p) {
+  return `
+    <div class="pcard" onclick="qv(${p.id})" style="animation:fadeUp .5s ease both;">
+      <div style="position:relative;overflow:hidden;height:120px;">
+        <img src="${p.img}" class="pimg" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.25),transparent);opacity:0;transition:opacity .3s;" class="card-overlay"></div>
+        ${p.disc > 0 ? `<span class="dbadge" style="position:absolute;top:8px;left:8px;">-${p.disc}%</span>` : ''}
+        ${p.badge ? `<span style="position:absolute;top:8px;right:8px;background:${p.badge==='طازج'?'#16a34a':p.badge==='موسمي'?'#d97706':'var(--p)'};color:#fff;border-radius:20px;padding:3px 8px;font-weight:900;font-size:10px;">${p.badge}</span>` : ''}
+        <div style="position:absolute;bottom:8px;right:50%;transform:translateX(50%);background:rgba(255,255,255,.92);color:var(--pd);padding:5px 12px;border-radius:20px;font-weight:800;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;" class="qv-hint">👁️ عرض سريع</div>
+      </div>
+      <div style="padding:10px 8px 8px;">
+        <div style="font-weight:800;font-size:13px;color:#222;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.name}</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:6px;">
+          <span style="color:#FFD700;font-size:11px;">${'★'.repeat(Math.floor(p.rating))}</span>
+          <span style="color:#bbb;font-size:10px;font-weight:600;">(${p.rev})</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:4px;">
+          <div>
+            <span style="font-weight:900;font-size:15px;color:var(--pd);">${p.price} ج.م</span>
+            <span style="font-size:10px;color:#bbb;">/${p.unit}</span>
+            ${p.old ? `<div style="text-decoration:line-through;color:#ccc;font-size:11px;">${p.old} ج.م</div>` : '<div style="height:16px;"></div>'}
+          </div>
+          <button onclick="event.stopPropagation();addToCart(${p.id},'${p.name.replace(/'/g,"\\'")}',${p.price},'${p.img}')"
+                  class="btn-p" style="width:34px;height:34px;font-size:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0;">+</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Filter tabs
+function renderTabs() {
+  const ft = document.getElementById('filterTabs');
+  if(!ft) return;
+  ft.innerHTML = CATEGORIES.map(c => `
+    <button onclick="filterProds('${c.id}')" class="tab ${curFilter === c.id ? 'active' : ''}" data-cat="${c.id}"
+            style="display:flex;align-items:center;gap:6px;padding:6px 12px;">
+      <img src="${c.img}" alt="${c.name}"
+           style="width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;">
+      <span>${c.name}</span>
+    </button>
+  `).join('');
+}
+
+function filterProds(cat) {
+  curFilter = cat;
+  visible = 10;
+  const rp = getProds(); allProds = cat === 'all' ? [...rp] : rp.filter(p => p.cat === cat);
+  renderTabs();
+  renderProds();
+}
+
+function renderProds() {
+  const pg = document.getElementById('prodsGrid');
+  const lb = document.getElementById('loadMoreBtn');
+  if(!pg) return;
+  const show = allProds.slice(0, visible);
+  pg.innerHTML = show.map(p => prodCard(p)).join('');
+  if(lb) lb.style.display = visible >= allProds.length ? 'none' : 'inline-flex';
+  addCardHovers();
+}
+
+function loadMore() { visible += 10; renderProds(); }
+
+// Offers grid
+function renderOffers() {
+  document.getElementById('offersGrid').innerHTML = OFFERS.map(o => `
+    <div class="ocard" onclick="qv(${o.id})" style="cursor:pointer;">
+      <div style="position:relative;overflow:hidden;height:170px;">
+        <img src="${o.img}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);"></div>
+        <span class="dbadge" style="position:absolute;top:10px;right:10px;">خصم ${o.disc}%</span>
+        <span style="position:absolute;top:10px;left:10px;background:var(--y);color:#333;border-radius:20px;padding:3px 10px;font-weight:900;font-size:11px;">${o.tag}</span>
+      </div>
+      <div style="padding:14px;">
+        <div style="font-weight:900;font-size:14px;color:#222;margin-bottom:4px;">${o.name}</div>
+        <div style="color:#888;font-size:11px;margin-bottom:10px;line-height:1.6;">${o.desc}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <span style="font-weight:900;font-size:18px;color:var(--pd);">${o.price} ج.م</span>
+            <span style="text-decoration:line-through;color:#bbb;font-size:12px;margin-right:6px;">${o.old} ج.م</span>
+          </div>
+          <button onclick="event.stopPropagation();addToCart(${o.id},'${o.name.replace(/'/g,"\\'")}',${o.price},'${o.img}')" class="btn-p" style="width:36px;height:36px;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Fresh section (all fresh products)
+function renderFresh() {
+  const fresh = getProds().filter(p => p.fresh).slice(0, 8);
+  document.getElementById('freshGrid').innerHTML = fresh.map(p => prodCard(p)).join('');
+  addCardHovers();
+}
+
+// Deals
+function renderDeals() {
+  document.getElementById('dealsGrid').innerHTML = DEALS.map(d => `
+    <div class="ocard" onclick="qv(${d.id})" style="position:relative;cursor:pointer;">
+      <div style="position:absolute;top:-10px;right:50%;transform:translateX(50%);z-index:2;">
+        <div class="dbadge" style="font-size:13px;padding:5px 14px;">-${d.disc}%</div>
+      </div>
+      <div style="overflow:hidden;border-radius:22px 22px 0 0;height:150px;margin-top:10px;">
+        <img src="${d.img}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''">
+      </div>
+      <div style="padding:12px;">
+        <div style="font-weight:900;font-size:14px;color:#222;margin-bottom:6px;text-align:center;">${d.name}</div>
+        <div style="text-align:center;margin-bottom:10px;">
+          <span style="font-weight:900;font-size:20px;color:var(--pd);">${d.price} ج.م</span>
+          <span style="text-decoration:line-through;color:#bbb;font-size:12px;margin-right:6px;">${d.old} ج.م</span>
+          <span style="font-size:10px;color:#888;display:block;font-weight:600;">/ ${d.unit}</span>
+        </div>
+        <button onclick="event.stopPropagation();addToCart(${d.id},'${d.name.replace(/'/g,"\\'")}',${d.price},'${d.img}')" class="btn-p" style="width:100%;padding:10px;font-size:13px;">🛒 أضف للسلة</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Popular cats
+function renderPopCats() {
+  document.getElementById('popCatsGrid').innerHTML = POPULAR_CATS.map((c,i) => `
+    <div onclick="filterProds('${c.cat}');document.getElementById('bestsellers').scrollIntoView({behavior:'smooth'});" class="catcard reveal" style="position:relative;height:220px;transition-delay:${i*.06}s;border-radius:24px;overflow:hidden;cursor:pointer;">
+      <img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transition:transform .5s;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 60%,transparent 100%);"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;">
+        <span style="background:rgba(255,215,0,.9);color:#333;border-radius:20px;padding:3px 12px;font-weight:900;font-size:11px;width:fit-content;margin-bottom:8px;">${c.tag}</span>
+        <div style="font-weight:900;font-size:17px;color:#fff;">${c.name}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.75);font-weight:600;margin-top:4px;">${c.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Delivery
+function renderDelivery() {
+  document.getElementById('delivGrid').innerHTML = [
+    {icon:'📱',title:'اطلب بسهولة',desc:'عبر واتساب أو اتصل بنا مباشرة وسنجهز طلبك فوراً'},
+    {icon:'🚚',title:'توصيل سريع',desc:'نضمن وصول طلبك في 30-60 دقيقة داخل المنزلة'},
+    {icon:'✅',title:'رضا مضمون 100%',desc:'غير راضٍ؟ نستبدل المنتج فوراً بدون أي تعقيد'},
+  ].map(d => `
+    <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:24px;padding:28px 20px;text-align:center;border:1px solid rgba(255,255,255,.2);transition:background .3s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.12)'">
+      <div style="font-size:48px;margin-bottom:12px;">${d.icon}</div>
+      <div style="font-weight:900;font-size:17px;color:#fff;margin-bottom:8px;">${d.title}</div>
+      <p style="color:rgba(255,255,255,.75);font-size:13px;font-weight:600;line-height:1.7;">${d.desc}</p>
+    </div>
+  `).join('');
+}
+
+// Testimonials
+function renderTests() {
+  document.getElementById('testsGrid').innerHTML = TESTIMONIALS.map((t,i) => `
+    <div class="tcard reveal" style="padding:22px;transition-delay:${i*.08}s;">
+      <div style="color:#FFD700;font-size:16px;margin-bottom:10px;">${'★'.repeat(t.stars)}</div>
+      <p style="color:#555;font-size:13px;line-height:1.9;font-weight:600;margin-bottom:16px;">"${t.text}"</p>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--pd));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:16px;">${t.name.charAt(0)}</div>
+        <div>
+          <div style="font-weight:900;font-size:13px;color:#222;">${t.name}</div>
+          <div style="color:#bbb;font-size:11px;font-weight:600;">📍 ${t.loc}</div>
+        </div>
+        <div style="margin-right:auto;font-size:20px;">✅</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Hover effects for product cards
+function addCardHovers() {
+  document.querySelectorAll('.pcard').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const ov = card.querySelector('.card-overlay');
+      const hint = card.querySelector('.qv-hint');
+      if (ov) ov.style.opacity = '1';
+      if (hint) hint.style.opacity = '1';
+    });
+    card.addEventListener('mouseleave', () => {
+      const ov = card.querySelector('.card-overlay');
+      const hint = card.querySelector('.qv-hint');
+      if (ov) ov.style.opacity = '0';
+      if (hint) hint.style.opacity = '0';
+    });
+  });
+}
+
+// ===================== RESPONSIVE =====================
+function applyResponsive() {
+  const w = window.innerWidth;
+  // Logo text
+  document.querySelectorAll('.logo-text').forEach(el => { el.style.display = w > 600 ? 'block' : 'none'; });
+  // Phone button
+  document.querySelectorAll('.phone-btn').forEach(el => { el.style.display = w > 900 ? 'flex' : 'none'; });
+  // Mobile btn
+  document.getElementById('mbtn').style.display = w < 768 ? 'block' : 'none';
+  // Desktop nav
+  document.getElementById('desknav').style.display = w < 768 ? 'none' : 'flex';
+  // Search wrap
+  document.querySelectorAll('.search-wrap').forEach(el => { el.style.display = w < 500 ? 'none' : 'flex'; });
+  // Grids
+  const g = (id, cols) => { const el = document.getElementById(id); if(el) el.style.gridTemplateColumns = cols; };
+  if (w < 640) {
+    g('catsGrid','repeat(2,1fr)');
+    g('offersGrid','repeat(2,1fr)');
+    g('prodsGrid','repeat(2,1fr)');
+    g('freshGrid','repeat(2,1fr)');
+    g('dealsGrid','repeat(2,1fr)');
+    g('popCatsGrid','repeat(1,1fr)');
+    g('testsGrid','repeat(1,1fr)');
+    g('statsGrid','repeat(2,1fr)');
+    g('delivGrid','repeat(1,1fr)');
+    const hg = document.querySelector('.hero-grid'); if(hg){hg.style.gridTemplateColumns='1fr';hg.style.textAlign='center';}
+    const ag = document.querySelector('.about-grid'); if(ag) ag.style.gridTemplateColumns='1fr';
+    const footer = document.querySelector('.footer > div > div'); if(footer) footer.style.gridTemplateColumns='1fr 1fr';
+  } else if (w < 900) {
+    g('catsGrid','repeat(3,1fr)');
+    g('offersGrid','repeat(2,1fr)');
+    g('prodsGrid','repeat(3,1fr)');
+    g('freshGrid','repeat(2,1fr)');
+    g('dealsGrid','repeat(2,1fr)');
+    g('popCatsGrid','repeat(2,1fr)');
+    g('testsGrid','repeat(2,1fr)');
+    g('statsGrid','repeat(2,1fr)');
+    g('delivGrid','repeat(1,1fr)');
+    const hg = document.querySelector('.hero-grid'); if(hg){hg.style.gridTemplateColumns='1fr';hg.style.textAlign='center';}
+    const ag = document.querySelector('.about-grid'); if(ag) ag.style.gridTemplateColumns='1fr';
+    const footer = document.querySelector('.footer > div > div'); if(footer) footer.style.gridTemplateColumns='1fr 1fr';
+  } else {
+    g('catsGrid','repeat(6,1fr)'); g('offersGrid','repeat(4,1fr)'); g('prodsGrid','repeat(5,1fr)');
+    g('freshGrid','repeat(4,1fr)'); g('dealsGrid','repeat(4,1fr)'); g('popCatsGrid','repeat(3,1fr)');
+    g('testsGrid','repeat(3,1fr)'); g('statsGrid','repeat(4,1fr)'); g('delivGrid','repeat(3,1fr)');
+    const hg = document.querySelector('.hero-grid'); if(hg){hg.style.gridTemplateColumns='1fr 1fr';hg.style.textAlign='right';}
+    const ag = document.querySelector('.about-grid'); if(ag) ag.style.gridTemplateColumns='1fr 1fr';
+    const footer = document.querySelector('.footer > div > div'); if(footer) footer.style.gridTemplateColumns='2fr 1fr 1fr 1fr';
+  }
+}
+
+// ===================== COUNTDOWN =====================
+function updateCountdown() {
+  const now = new Date(); const end = new Date(now);
+  end.setHours(23,59,59,999);
+  const d = end - now;
+  document.getElementById('ch').textContent = String(Math.floor(d/3600000)).padStart(2,'0');
+  document.getElementById('cm').textContent = String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cs').textContent = String(Math.floor((d%60000)/1000)).padStart(2,'0');
+}
+
+// ===================== SCROLL =====================
+function onScroll() {
+  // Reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('vis');
+  });
+  // Header shadow
+  const h = document.getElementById('header');
+  if (h) { if (window.scrollY > 40) h.classList.add('scrolled'); else h.classList.remove('scrolled'); }
+  // Back to top
+  const btt = document.getElementById('btt');
+  if (btt) { if (window.scrollY > 400) btt.classList.add('show'); else btt.classList.remove('show'); }
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', async () => {
+  // تحميل المنتجات من السيرفر أولاً
+  try {
+    const res = await fetch('/api/products');
+    if (res.ok) {
+      const data = await res.json();
+      PRODUCTS.length = 0;
+      data.forEach(p => PRODUCTS.push(p));
+    }
+  } catch(e) {
+    console.warn('تعذر الاتصال بالسيرفر، هيشتغل بالمنتجات الافتراضية', e);
+  }
+
+  renderStats();
+  renderCats();
+  renderOffers();
+  renderTabs();
+  filterProds('all');
+  renderFresh();
+  renderDeals();
+  renderPopCats();
+  renderDelivery();
+  renderTests();
+  updateCart();
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+  applyResponsive();
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', applyResponsive);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  }));
+  document.addEventListener('keydown', e => { if(e.key==='Escape'){closeCart();closeQV();closeSuccess();}});
+  // Hide loader
+  setTimeout(() => { const l = document.getElementById('loader'); l.classList.add('out'); setTimeout(() => l.remove(), 500); }, 1200);
+
+});
+</script>
+
+<!-- ========== ADMIN TOAST ========== -->
+<div id="admToast" class="adm-toast" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 25px rgba(0,0,0,.2);">✅ تم الحفظ</div>
+
+<!-- ========== ADMIN FORM MODAL ========== -->
+<div id="admModal" class="adm-modal">
+  <div class="adm-mbox">
+    <div style="background:linear-gradient(135deg,#4A148C,#9C27B0);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;">
+      <div id="admModalTitle" style="font-weight:900;font-size:18px;color:#fff;">➕ إضافة منتج</div>
+      <button onclick="closeAdmModal()" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:17px;font-family:'Cairo',sans-serif;">✕</button>
+    </div>
+    <div style="padding:22px;">
+      <div id="admFormErr" style="display:none;background:#fee2e2;border-radius:10px;padding:10px 14px;margin-bottom:14px;color:#dc2626;font-size:13px;font-weight:700;"></div>
+      <div style="display:grid;gap:13px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">اسم المنتج *</label><input class="adm-input" id="af_name" placeholder="طماطم طازجة"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">القسم *</label>
+            <select class="adm-input" id="af_cat">
+              <option value="">-- اختر --</option>
+              <option value="veg">🥦 خضروات وفاكهة</option><option value="meat">🥩 لحوم ودواجن</option>
+              <option value="dairy">🥛 ألبان وأجبان</option><option value="bakery">🍞 مخبوزات</option>
+              <option value="grocery">🥫 بقالة</option><option value="cleaning">🧴 منظفات</option>
+              <option value="frozen">🧊 مجمدات</option><option value="beverages">🧃 مشروبات</option>
+              <option value="snacks">🍿 سناكس</option><option value="baby">👶 أطفال</option>
+              <option value="personal">🪥 عناية شخصية</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">السعر (ج.م) *</label><input class="adm-input" id="af_price" type="number" placeholder="15" min="0"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">سعر قبل الخصم</label><input class="adm-input" id="af_old" type="number" placeholder="20" min="0"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">الوحدة *</label><input class="adm-input" id="af_unit" placeholder="كيلو"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">الشارة</label>
+            <select class="adm-input" id="af_badge">
+              <option value="">بدون</option><option value="طازج">🟢 طازج</option>
+              <option value="عرض">🔴 عرض</option><option value="موسمي">🟡 موسمي</option>
+              <option value="جديد">🔵 جديد</option><option value="مميز">⭐ مميز</option>
+            </select>
+          </div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">نسبة الخصم %</label><input class="adm-input" id="af_disc" type="number" placeholder="0" min="0" max="99"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">التقييم</label><input class="adm-input" id="af_rating" type="number" placeholder="4.8" min="1" max="5" step="0.1"></div>
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">رابط الصورة *</label>
+          <input class="adm-input" id="af_img" placeholder="https://images.unsplash.com/..." oninput="admPrevImg(this.value)">
+          <div id="admImgPrev" style="display:none;margin-top:8px;"><img id="admImgEl" style="width:100%;height:120px;object-fit:cover;border-radius:10px;border:1.5px solid #e5e7eb;"></div>
+          <div style="margin-top:6px;font-size:11px;color:#999;font-weight:600;">💡 استخدم صور من unsplash.com وأضف <code>?w=350&q=80</code> في النهاية</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:#f8f0ff;padding:13px;border-radius:12px;cursor:pointer;" onclick="admToggleFresh()">
+          <div id="admFreshToggle" style="width:46px;height:24px;border-radius:24px;background:#ccc;position:relative;transition:.3s;flex-shrink:0;">
+            <div id="admFreshDot" style="position:absolute;top:2px;right:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 5px rgba(0,0,0,.2);"></div>
+          </div>
+          <div><div style="font-weight:800;font-size:13px;color:#333;">منتج طازج 🥬</div><div style="font-size:11px;color:#888;">يظهر في قسم "طازج يومياً"</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button onclick="closeAdmModal()" class="adm-btn" style="padding:13px 18px;background:#f1f1f1;color:#555;font-size:14px;">إلغاء</button>
+        <button onclick="admSave()" class="adm-btn" id="admSaveBtn" style="flex:1;padding:13px;background:linear-gradient(135deg,#9C27B0,#6A1B9A);color:#fff;font-size:15px;">💾 حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN DELETE CONFIRM ========== -->
+<div id="admDelModal" class="adm-modal">
+  <div class="adm-mbox" style="max-width:380px;">
+    <div style="padding:32px;text-align:center;">
+      <div style="font-size:56px;margin-bottom:12px;">🗑️</div>
+      <div style="font-weight:900;font-size:19px;color:#222;margin-bottom:8px;">تأكيد الحذف</div>
+      <div id="admDelText" style="color:#888;font-size:13px;margin-bottom:22px;font-weight:600;"></div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="closeAdmDel()" class="adm-btn" style="flex:1;padding:12px;background:#f1f1f1;color:#555;font-size:14px;">إلغاء</button>
+        <button onclick="admDoDelete()" class="adm-btn" style="flex:1;padding:12px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:14px;">حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div id="adminPanel">
+  <!-- Admin Header -->
+  <div style="background:linear-gradient(135deg,#4A148C,#9C27B0,#CE93D8);padding:0;position:sticky;top:0;z-index:10;">
+    <div style="max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;">⚙️</div>
+        <div>
+          <div style="font-weight:900;font-size:19px;color:#fff;">لوحة إدارة المنتجات</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.7);font-weight:600;">هايبر وماركت تاليا</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="admOpenAdd()" class="adm-btn" style="padding:9px 16px;background:#FFD700;color:#333;font-size:13px;">➕ إضافة منتج</button>
+        <button onclick="closeAdmin()" class="adm-btn" style="padding:9px 16px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;border:1.5px solid rgba(255,255,255,.4);">✕ إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:20px;">
+    <!-- Stats -->
+    <div id="admStats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;"></div>
+
+    <!-- Table card -->
+    <div class="adm-card">
+      <div style="padding:18px 18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <h2 style="font-weight:900;font-size:17px;color:#4A148C;">📦 المنتجات</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="adm-input" id="admSearch" placeholder="🔍 بحث..." style="width:190px;" oninput="admRender()">
+          <button onclick="admReset()" class="adm-btn" style="padding:9px 14px;background:#f1f1f1;color:#555;font-size:12px;" title="استعادة الافتراضي">🔄 استعادة</button>
+        </div>
+      </div>
+      <!-- Filter tabs -->
+      <div style="padding:12px 18px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #f0e5f5;">
+        <button class="tab active" data-admcat="all" onclick="admSetFilter('all')" style="font-size:12px;padding:6px 12px;">الكل</button>
+        <button class="tab" data-admcat="veg" onclick="admSetFilter('veg')" style="font-size:12px;padding:6px 12px;">🥦 خضروات</button>
+        <button class="tab" data-admcat="meat" onclick="admSetFilter('meat')" style="font-size:12px;padding:6px 12px;">🥩 لحوم</button>
+        <button class="tab" data-admcat="dairy" onclick="admSetFilter('dairy')" style="font-size:12px;padding:6px 12px;">🥛 ألبان</button>
+        <button class="tab" data-admcat="grocery" onclick="admSetFilter('grocery')" style="font-size:12px;padding:6px 12px;">🥫 بقالة</button>
+        <button class="tab" data-admcat="cleaning" onclick="admSetFilter('cleaning')" style="font-size:12px;padding:6px 12px;">🧴 منظفات</button>
+        <button class="tab" data-admcat="snacks" onclick="admSetFilter('snacks')" style="font-size:12px;padding:6px 12px;">🍿 سناكس</button>
+        <button class="tab" data-admcat="frozen" onclick="admSetFilter('frozen')" style="font-size:12px;padding:6px 12px;">🧊 مجمدات</button>
+        <button class="tab" data-admcat="beverages" onclick="admSetFilter('beverages')" style="font-size:12px;padding:6px 12px;">🧃 مشروبات</button>
+        <button class="tab" data-admcat="baby" onclick="admSetFilter('baby')" style="font-size:12px;padding:6px 12px;">👶 أطفال</button>
+        <button class="tab" data-admcat="personal" onclick="admSetFilter('personal')" style="font-size:12px;padding:6px 12px;">🪥 عناية</button>
+      </div>
+      <!-- Column headers -->
+      <div style="padding:0 18px;">
+        <div style="display:grid;grid-template-columns:56px 1fr 90px 70px 70px 100px;gap:10px;padding:10px 12px;background:#f8f0ff;border-radius:10px;margin:12px 0 6px;font-weight:900;font-size:11px;color:#4A148C;">
+          <div>صورة</div><div>المنتج</div><div>السعر</div><div>الخصم</div><div>طازج</div><div style="text-align:center;">إجراءات</div>
+        </div>
+        <div id="admList"></div>
+        <div id="admEmpty" style="display:none;padding:40px;text-align:center;">
+          <div style="font-size:48px;margin-bottom:10px;">🔍</div>
+          <div style="font-weight:900;color:#555;">لا توجد نتائج</div>
+        </div>
+      </div>
+      <div style="padding:14px 18px;border-top:1px solid #f0e5f5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div id="admPageInfo" style="font-size:12px;color:#999;font-weight:600;"></div>
+        <div id="admPageBtns" style="display:flex;gap:5px;"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:16px 18px;background:#fff;border-radius:14px;border:1.5px solid #f0e5f5;">
+      <div style="font-size:12px;color:#888;font-weight:600;line-height:1.8;">
+        💡 <strong style="color:#4A148C;">كل التغييرات تظهر فوراً في الصفحة الرئيسية</strong> بدون الحاجة لإعادة تحميل — لأن لوحة الإدارة جزء من نفس الملف.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div id="admPassModal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);">
+  <div id="admPassBox" style="background:#fff;border-radius:28px;padding:36px 32px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(74,20,140,.3);">
+    <div style="width:72px;height:72px;background:linear-gradient(135deg,#4A148C,#9C27B0);border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:34px;box-shadow:0 8px 25px rgba(156,39,176,.4);">🔐</div>
+    <h2 style="font-weight:900;font-size:22px;color:#4A148C;margin-bottom:6px;font-family:'Cairo',sans-serif;">لوحة الإدارة</h2>
+    <p style="color:#888;font-size:14px;margin-bottom:24px;font-family:'Cairo',sans-serif;">أدخل كلمة المرور للمتابعة</p>
+    <input id="admPassInput" type="password" placeholder="كلمة المرور..." 
+      style="width:100%;padding:14px 18px;border:2px solid #e5e7eb;border-radius:14px;font-size:16px;font-family:'Cairo',sans-serif;outline:none;text-align:center;letter-spacing:4px;margin-bottom:10px;transition:border-color .2s;"
+      onfocus="this.style.borderColor='#9C27B0'" onblur="this.style.borderColor='#e5e7eb'">
+    <div id="admPassErr" style="display:none;background:#fff0f0;border:1.5px solid #fca5a5;border-radius:10px;padding:10px;color:#dc2626;font-size:13px;font-weight:700;margin-bottom:14px;font-family:'Cairo',sans-serif;">❌ كلمة المرور غلط، حاول تاني</div>
+    <button onclick="admCheckPass()" 
+      style="width:100%;padding:15px;background:linear-gradient(135deg,#4A148C,#9C27B0);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .3s;box-shadow:0 6px 20px rgba(156,39,176,.4);"
+      onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+      دخول ⚙️
+    </button>
+    <p style="margin-top:14px;font-size:12px;color:#bbb;font-family:'Cairo',sans-serif;">اضغط ESC أو خارج الإطار للإغلاق</p>
+  </div>
+</div>
+<style>
+@keyframes admShake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-12px)}
+  40%{transform:translateX(12px)}
+  60%{transform:translateX(-8px)}
+  80%{transform:translateX(8px)}
+}
+</style>
+
+<script>
+// ============================================================
+// ADMIN — Variables
+// ============================================================
+const ADM_CAT_NAMES = {veg:'خضروات',meat:'لحوم',dairy:'ألبان',bakery:'مخبوزات',grocery:'بقالة',cleaning:'منظفات',frozen:'مجمدات',beverages:'مشروبات',snacks:'سناكس',baby:'أطفال',personal:'عناية'};
+const ADM_CAT_ICONS = {veg:'🥦',meat:'🥩',dairy:'🥛',bakery:'🍞',grocery:'🥫',cleaning:'🧴',frozen:'🧊',beverages:'🧃',snacks:'🍿',baby:'👶',personal:'🪥'};
+
+// PRODUCTS_DEFAULT محتاجينها للـ reset بس — السيرفر هو اللي يتحكم
+const PRODUCTS_DEFAULT = JSON.parse(JSON.stringify(PRODUCTS));
+
+let admFilter = 'all';
+let admPage = 1;
+const ADM_PAGE = 12;
+let admEditId = null;
+let admFresh = false;
+let admDelTarget = null;
+
+// ============================================================
+// ADMIN PASSWORD
+// ============================================================
+const ADMIN_PASSWORD = 'talia2025';
+
+function openAdmin() {
+  // Show password modal instead of opening directly
+  document.getElementById('admPassModal').style.display = 'flex';
+  document.getElementById('admPassInput').value = '';
+  document.getElementById('admPassErr').style.display = 'none';
+  setTimeout(() => document.getElementById('admPassInput').focus(), 100);
+}
+
+function admCheckPass() {
+  const val = document.getElementById('admPassInput').value;
+  if (val === ADMIN_PASSWORD) {
+    document.getElementById('admPassModal').style.display = 'none';
+    document.getElementById('adminPanel').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    admRenderStats();
+    admRender();
+  } else {
+    const err = document.getElementById('admPassErr');
+    err.style.display = 'block';
+    document.getElementById('admPassInput').value = '';
+    document.getElementById('admPassInput').focus();
+    // Shake animation
+    document.getElementById('admPassBox').style.animation = 'none';
+    setTimeout(() => { document.getElementById('admPassBox').style.animation = 'admShake .4s ease'; }, 10);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('admPassInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') admCheckPass();
+  });
+  document.getElementById('admPassModal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+});
+
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function admRenderStats() {
+  const total = PRODUCTS.length;
+  const fresh = PRODUCTS.filter(p=>p.fresh).length;
+  const disc = PRODUCTS.filter(p=>p.disc>0).length;
+  const avg = total ? (PRODUCTS.reduce((a,b)=>a+(b.rating||0),0)/total).toFixed(1) : '—';
+  document.getElementById('admStats').innerHTML = [
+    {i:'📦',v:total,l:'إجمالي المنتجات',c:'#f8f0ff',b:'#9C27B0',t:'#4A148C'},
+    {i:'🌿',v:fresh,l:'منتجات طازجة',c:'#f0fdf4',b:'#16a34a',t:'#15803d'},
+    {i:'🔥',v:disc,l:'منتجات بخصم',c:'#fef2f2',b:'#ef4444',t:'#dc2626'},
+    {i:'⭐',v:avg,l:'متوسط التقييم',c:'#fffbeb',b:'#f59e0b',t:'#b45309'},
+  ].map(s=>`<div style="background:${s.c};border:1.5px solid ${s.b};border-radius:14px;padding:16px;text-align:center;">
+    <div style="font-size:28px;margin-bottom:6px;">${s.i}</div>
+    <div style="font-weight:900;font-size:22px;color:${s.t};">${s.v}</div>
+    <div style="font-size:11px;color:#888;font-weight:700;">${s.l}</div>
+  </div>`).join('');
+}
+
+// ============================================================
+// FILTER & RENDER LIST
+// ============================================================
+function admSetFilter(cat) {
+  admFilter = cat;
+  admPage = 1;
+  document.querySelectorAll('[data-admcat]').forEach(b=>b.classList.toggle('active', b.dataset.admcat===cat));
+  admRender();
+}
+
+function admRender() {
+  const q = (document.getElementById('admSearch').value||'').trim().toLowerCase();
+  const filtered = PRODUCTS.filter(p=>{
+    const mc = admFilter==='all'||p.cat===admFilter;
+    const mq = !q||p.name.toLowerCase().includes(q)||(ADM_CAT_NAMES[p.cat]||'').includes(q);
+    return mc&&mq;
+  });
+  const total = filtered.length;
+  const pages = Math.max(1,Math.ceil(total/ADM_PAGE));
+  if(admPage>pages) admPage=pages;
+  const start=(admPage-1)*ADM_PAGE;
+  const page=filtered.slice(start,start+ADM_PAGE);
+
+  document.getElementById('admEmpty').style.display = page.length?'none':'block';
+  document.getElementById('admList').innerHTML = page.map((p,i)=>`
+    <div class="adm-row" style="display:grid;grid-template-columns:56px 1fr 90px 70px 70px 100px;gap:10px;padding:10px 12px;margin-bottom:6px;align-items:center;animation:fadeUp .3s ease ${i*.025}s both;">
+      <img src="${p.img}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=80&q=50'">
+      <div>
+        <div style="font-weight:800;font-size:13px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;">${p.name}</div>
+        <div style="font-size:10px;color:#aaa;font-weight:700;margin-top:2px;">${ADM_CAT_ICONS[p.cat]||''} ${ADM_CAT_NAMES[p.cat]||p.cat} · ${p.unit}</div>
+        ${p.badge?`<span style="background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px;font-size:9px;font-weight:900;">${p.badge}</span>`:''}
+      </div>
+      <div><div style="font-weight:900;font-size:15px;color:#4A148C;">${p.price} ج.م</div>${p.old?`<div style="text-decoration:line-through;color:#ccc;font-size:10px;">${p.old} ج.م</div>`:''}</div>
+      <div style="text-align:center;">${p.disc>0?`<span style="background:#fee2e2;color:#ef4444;border-radius:6px;padding:3px 7px;font-weight:900;font-size:11px;">-${p.disc}%</span>`:'<span style="color:#ccc;font-size:11px;">—</span>'}</div>
+      <div style="text-align:center;">${p.fresh?'<span style="background:#dcfce7;color:#16a34a;border-radius:14px;padding:3px 8px;font-size:10px;font-weight:900;">✅</span>':'<span style="color:#ccc;font-size:11px;">—</span>'}</div>
+      <div style="display:flex;gap:5px;justify-content:center;">
+        <button onclick="admOpenEdit(${p.id})" style="width:32px;height:32px;background:#f0f9ff;border:1.5px solid #bae6fd;color:#0284c7;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Cairo',sans-serif;" title="تعديل">✏️</button>
+        <button onclick="admConfirmDel(${p.id},'${p.name.replace(/'/g,"\'")}') " style="width:32px;height:32px;background:#fef2f2;border:1.5px solid #fecaca;color:#ef4444;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Cairo',sans-serif;" title="حذف">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('admPageInfo').textContent = total?`عرض ${start+1}-${Math.min(start+ADM_PAGE,total)} من ${total} منتج`:'';
+  const bs=[];
+  if(pages>1){
+    if(admPage>1) bs.push(`<button onclick="admGoPage(${admPage-1})" class="adm-btn" style="width:32px;height:32px;background:#fff;border:1.5px solid #e5e7eb;color:#555;font-size:13px;">‹</button>`);
+    for(let i=Math.max(1,admPage-2);i<=Math.min(pages,admPage+2);i++)
+      bs.push(`<button onclick="admGoPage(${i})" class="adm-btn" style="width:32px;height:32px;${i===admPage?'background:linear-gradient(135deg,#9C27B0,#4A148C);color:#fff;border:none;':'background:#fff;border:1.5px solid #e5e7eb;color:#555;'}font-size:12px;">${i}</button>`);
+    if(admPage<pages) bs.push(`<button onclick="admGoPage(${admPage+1})" class="adm-btn" style="width:32px;height:32px;background:#fff;border:1.5px solid #e5e7eb;color:#555;font-size:13px;">›</button>`);
+  }
+  document.getElementById('admPageBtns').innerHTML=bs.join('');
+}
+
+function admGoPage(p){admPage=p;admRender();}
+
+// ============================================================
+// FORM MODAL
+// ============================================================
+function admOpenAdd() {
+  admEditId=null;
+  document.getElementById('admModalTitle').textContent='➕ إضافة منتج جديد';
+  document.getElementById('admSaveBtn').textContent='💾 إضافة المنتج';
+  admClearForm();
+  document.getElementById('admModal').classList.add('show');
+}
+
+function admOpenEdit(id) {
+  const p=PRODUCTS.find(x=>x.id===id); if(!p)return;
+  admEditId=id;
+  document.getElementById('admModalTitle').textContent='✏️ تعديل المنتج';
+  document.getElementById('admSaveBtn').textContent='💾 حفظ التعديلات';
+  document.getElementById('admFormErr').style.display='none';
+  document.getElementById('af_name').value=p.name||'';
+  document.getElementById('af_cat').value=p.cat||'';
+  document.getElementById('af_price').value=p.price||'';
+  document.getElementById('af_old').value=p.old||'';
+  document.getElementById('af_unit').value=p.unit||'';
+  document.getElementById('af_badge').value=p.badge||'';
+  document.getElementById('af_disc').value=p.disc||0;
+  document.getElementById('af_rating').value=p.rating||'';
+  document.getElementById('af_img').value=p.img||'';
+  admFresh=!!p.fresh; admUpdateFreshUI();
+  admPrevImg(p.img||'');
+  document.getElementById('admModal').classList.add('show');
+}
+
+function closeAdmModal(){document.getElementById('admModal').classList.remove('show');}
+
+function admClearForm(){
+  ['af_name','af_cat','af_price','af_old','af_unit','af_badge','af_rating','af_img'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('af_disc').value='0';
+  admFresh=false; admUpdateFreshUI();
+  document.getElementById('admImgPrev').style.display='none';
+  document.getElementById('admFormErr').style.display='none';
+}
+
+function admPrevImg(url){
+  const prev=document.getElementById('admImgPrev'), img=document.getElementById('admImgEl');
+  if(!url||!url.startsWith('http')){prev.style.display='none';return;}
+  img.src=url; prev.style.display='block'; img.onerror=()=>prev.style.display='none';
+}
+
+function admToggleFresh(){admFresh=!admFresh;admUpdateFreshUI();}
+function admUpdateFreshUI(){
+  const t=document.getElementById('admFreshToggle'),d=document.getElementById('admFreshDot');
+  if(admFresh){t.style.background='#16a34a';d.style.right='auto';d.style.left='2px';}
+  else{t.style.background='#ccc';d.style.left='auto';d.style.right='2px';}
+}
+
+async function admSave(){
+  const errEl=document.getElementById('admFormErr');
+  const name=document.getElementById('af_name').value.trim();
+  const cat=document.getElementById('af_cat').value;
+  const price=parseFloat(document.getElementById('af_price').value);
+  const old=parseFloat(document.getElementById('af_old').value)||null;
+  const unit=document.getElementById('af_unit').value.trim();
+  const badge=document.getElementById('af_badge').value;
+  const disc=parseInt(document.getElementById('af_disc').value)||0;
+  const rating=parseFloat(document.getElementById('af_rating').value)||4.5;
+  const img=document.getElementById('af_img').value.trim();
+  const errs=[];
+  if(!name) errs.push('الاسم مطلوب');
+  if(!cat) errs.push('القسم مطلوب');
+  if(!price||price<=0) errs.push('السعر مطلوب');
+  if(!unit) errs.push('الوحدة مطلوبة');
+  if(!img||!img.startsWith('http')) errs.push('رابط الصورة مطلوب');
+  if(errs.length){errEl.textContent='❌ '+errs.join(' · ');errEl.style.display='block';return;}
+
+  const prodData = {name,cat,price,old,unit,badge,disc,rating,rev:50,img,fresh:admFresh};
+
+  try {
+    let res, saved;
+    if(admEditId){
+      res = await fetch(`/api/products/${admEditId}`, {
+        method:'PUT', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(prodData)
+      });
+    } else {
+      res = await fetch('/api/products', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(prodData)
+      });
+    }
+    if(!res.ok) throw new Error(await res.text());
+    saved = await res.json();
+
+    // تحديث المصفوفة المحلية
+    if(admEditId){
+      const idx=PRODUCTS.findIndex(p=>p.id===admEditId);
+      if(idx!==-1) PRODUCTS[idx]=saved;
+      admToast('✅ تم تعديل المنتج بنجاح!');
+    } else {
+      PRODUCTS.unshift(saved);
+      admToast('✅ تم إضافة المنتج بنجاح!');
+    }
+
+    closeAdmModal();
+    filterProds(curFilter);
+    renderFresh();
+    admRenderStats();
+    admRender();
+  } catch(e) {
+    errEl.textContent='❌ خطأ في الاتصال بالسيرفر: ' + e.message;
+    errEl.style.display='block';
+  }
+}
+
+// ============================================================
+// DELETE
+// ============================================================
+function admConfirmDel(id,name){
+  admDelTarget=id;
+  document.getElementById('admDelText').textContent=`هل تريد حذف منتج "${name}"؟`;
+  document.getElementById('admDelModal').classList.add('show');
+}
+function closeAdmDel(){admDelTarget=null;document.getElementById('admDelModal').classList.remove('show');}
+async function admDoDelete(){
+  if(!admDelTarget)return;
+  try {
+    const res = await fetch(`/api/products/${admDelTarget}`, { method:'DELETE' });
+    if(!res.ok) throw new Error('فشل الحذف');
+    const idx=PRODUCTS.findIndex(p=>p.id===admDelTarget);
+    if(idx!==-1) PRODUCTS.splice(idx,1);
+    closeAdmDel();
+    filterProds(curFilter);
+    renderFresh();
+    admRenderStats();
+    admRender();
+    admToast('🗑️ تم حذف المنتج','#ef4444');
+  } catch(e) {
+    admToast('❌ خطأ: ' + e.message, '#ef4444');
+  }
+}
+
+// ============================================================
+// RESET
+// ============================================================
+async function admReset(){
+  if(!confirm('استعادة جميع المنتجات الأصلية؟ سيتم حذف التغييرات.')) return;
+  try {
+    const res = await fetch('/api/products/reset', { method:'POST' });
+    if(!res.ok) throw new Error('فشلت الاستعادة');
+    const data = await res.json();
+    PRODUCTS.length=0;
+    data.forEach(p=>PRODUCTS.push(p));
+    filterProds(curFilter);
+    renderFresh();
+    admRenderStats();
+    admRender();
+    admToast('🔄 تم الاستعادة');
+  } catch(e) {
+    admToast('❌ خطأ: ' + e.message, '#ef4444');
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function admToast(msg,bg='#16a34a'){
+  const t=document.getElementById('admToast');
+  t.textContent=msg; t.style.background=`linear-gradient(135deg,${bg},${bg}dd)`;
+  t.classList.add('show'); clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// saveProds - محتاجينها بس كـ stub لأن الحفظ بيحصل مباشرة عن طريق الـ API
+function saveProds(){
+  // لا يحتاج عمل حاجة — البيانات على السيرفر
+}
+
+// ============================================================
+// SECRET LOGO TRIGGER — اضغط على الشعار 5 مرات متتالية
+// ============================================================
+let logoClickCount = 0;
+let logoClickTimer = null;
+function handleLogoClick() {
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  if (logoClickCount >= 5) {
+    logoClickCount = 0;
+    openAdmin();
+  } else {
+    logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
+  }
+}
+
+
+// PWA Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+let _deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_deferredPrompt=e;});
+
+// Close password modal on ESC
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const pm = document.getElementById('admPassModal');
+    if (pm) pm.style.display = 'none';
+    closeAdmModal();
+    closeAdmDel();
+  }
+});
+document.getElementById('admModal').addEventListener('click',function(e){if(e.target===this)closeAdmModal();});
+document.getElementById('admDelModal').addEventListener('click',function(e){if(e.target===this)closeAdmDel();});
+document.getElementById('admPassModal').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+</script>
+
+</body>
+</html>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+

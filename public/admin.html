@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>لوحة إدارة تاليا ⚙️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#9C27B0;--pd:#6A1B9A;--pp:#4A148C;--pl:#F3E5F5;--y:#FFD700;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:#f4f0fa;min-height:100vh;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes admShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+
+.adm-input{font-family:'Cairo',sans-serif;border:1.5px solid #e5e7eb;border-radius:12px;padding:11px 14px;font-size:14px;outline:none;width:100%;transition:border-color .2s;}
+.adm-input:focus{border-color:#9C27B0;box-shadow:0 0 0 3px rgba(156,39,176,.1);}
+.adm-btn{font-family:'Cairo',sans-serif;font-weight:800;cursor:pointer;border:none;border-radius:12px;transition:all .25s;}
+.adm-btn:hover{transform:translateY(-1px);}
+.tab{border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;transition:all .25s;padding:6px 12px;border:1.5px solid #e5e7eb;background:#fff;color:#555;font-family:'Cairo',sans-serif;}
+.tab.active{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-color:transparent;}
+.adm-row{background:#fff;border-radius:14px;border:1.5px solid #f0e5f5;transition:all .2s;margin-bottom:6px;}
+.adm-row:hover{border-color:#9C27B0;box-shadow:0 4px 15px rgba(156,39,176,.1);}
+.adm-modal{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.adm-modal.show{opacity:1;pointer-events:all;}
+.adm-mbox{background:#fff;border-radius:24px;max-width:540px;width:100%;max-height:92vh;overflow-y:auto;transform:scale(.9);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.adm-modal.show .adm-mbox{transform:scale(1);}
+
+/* Login */
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#4A148C,#9C27B0,#CE93D8);display:flex;align-items:center;justify-content:center;z-index:9999;}
+#loginBox{background:#fff;border-radius:28px;padding:40px 32px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(74,20,140,.3);}
+
+/* Header */
+.adm-header{background:linear-gradient(135deg,#4A148C,#9C27B0,#CE93D8);padding:16px 24px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(74,20,140,.3);}
+
+/* Stats cards */
+.stat-card{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);transition:all .3s;}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(156,39,176,.12);}
+
+/* Toast */
+.adm-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);padding:13px 26px;border-radius:50px;font-weight:800;font-size:14px;z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;font-family:'Cairo',sans-serif;box-shadow:0 8px 25px rgba(0,0,0,.2);}
+.adm-toast.show{transform:translateX(-50%) translateY(0);}
+
+/* Responsive */
+@media(max-width:768px){
+  .adm-header > div{flex-wrap:wrap;gap:10px;}
+  #admStats{grid-template-columns:repeat(2,1fr)!important;}
+  .table-header,.adm-row > div{grid-template-columns:44px 1fr 70px 60px 80px!important;}
+  .col-fresh{display:none!important;}
+}
+@media(max-width:480px){
+  #admStats{grid-template-columns:repeat(2,1fr)!important;}
+  .adm-mbox{margin:8px!important;}
+  .table-header,.adm-row > div{grid-template-columns:44px 1fr 70px 80px!important;}
+  .col-disc{display:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen">
+  <div id="loginBox">
+    <div style="width:72px;height:72px;background:linear-gradient(135deg,#4A148C,#9C27B0);border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:34px;box-shadow:0 8px 25px rgba(156,39,176,.4);">⚙️</div>
+    <h2 style="font-weight:900;font-size:22px;color:#4A148C;margin-bottom:6px;">لوحة إدارة تاليا</h2>
+    <p style="color:#888;font-size:14px;margin-bottom:24px;">أدخل كلمة المرور للدخول</p>
+    <input id="passInput" type="password" placeholder="كلمة المرور..."
+      style="width:100%;padding:14px;border:2px solid #e5e7eb;border-radius:14px;font-size:16px;font-family:'Cairo',sans-serif;outline:none;text-align:center;letter-spacing:4px;margin-bottom:10px;transition:border-color .2s;"
+      onfocus="this.style.borderColor='#9C27B0'" onblur="this.style.borderColor='#e5e7eb'">
+    <div id="passErr" style="display:none;background:#fff0f0;border:1.5px solid #fca5a5;border-radius:10px;padding:10px;color:#dc2626;font-size:13px;font-weight:700;margin-bottom:14px;">❌ كلمة المرور غلط</div>
+    <button onclick="checkPass()" style="width:100%;padding:15px;background:linear-gradient(135deg,#4A148C,#9C27B0);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;font-family:'Cairo',sans-serif;box-shadow:0 6px 20px rgba(156,39,176,.4);">دخول ⚙️</button>
+    <p style="margin-top:14px;font-size:12px;color:#bbb;">
+      <a href="/" style="color:#9C27B0;font-weight:700;text-decoration:none;">← العودة للمتجر</a>
+    </p>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="admToast" class="adm-toast" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;">✅ تم</div>
+
+<!-- ===== FORM MODAL ===== -->
+<div id="admModal" class="adm-modal">
+  <div class="adm-mbox">
+    <div style="background:linear-gradient(135deg,#4A148C,#9C27B0);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;">
+      <div id="admModalTitle" style="font-weight:900;font-size:18px;color:#fff;">➕ إضافة منتج</div>
+      <button onclick="closeModal()" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:17px;font-family:'Cairo',sans-serif;">✕</button>
+    </div>
+    <div style="padding:22px;">
+      <div id="formErr" style="display:none;background:#fee2e2;border-radius:10px;padding:10px 14px;margin-bottom:14px;color:#dc2626;font-size:13px;font-weight:700;"></div>
+      <div style="display:grid;gap:13px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">اسم المنتج *</label><input class="adm-input" id="af_name" placeholder="طماطم طازجة"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">القسم *</label>
+            <select class="adm-input" id="af_cat">
+              <option value="">-- اختر --</option>
+              <option value="veg">☕ مشروبات ساخنة</option><option value="meat">🥩 لحوم ودواجن</option>
+              <option value="dairy">🥛 ألبان وأجبان</option><option value="bakery">🍞 مخبوزات</option>
+              <option value="grocery">🥫 بقالة</option><option value="cleaning">🧴 منظفات</option>
+              <option value="frozen">🧊 مجمدات</option><option value="beverages">🧃 مشروبات</option>
+              <option value="snacks">🍿 سناكس</option><option value="baby">👶 أطفال</option>
+              <option value="personal">🪥 عناية شخصية</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">السعر (ج.م) *</label><input class="adm-input" id="af_price" type="number" placeholder="15" min="0"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">سعر قبل الخصم</label><input class="adm-input" id="af_old" type="number" placeholder="20" min="0"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">الوحدة *</label><input class="adm-input" id="af_unit" placeholder="كيلو"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;">
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">الشارة</label>
+            <select class="adm-input" id="af_badge">
+              <option value="">بدون</option><option value="طازج">🟢 طازج</option>
+              <option value="عرض">🔴 عرض</option><option value="موسمي">🟡 موسمي</option>
+              <option value="جديد">🔵 جديد</option><option value="مميز">⭐ مميز</option>
+            </select>
+          </div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">نسبة الخصم %</label><input class="adm-input" id="af_disc" type="number" placeholder="0" min="0" max="99"></div>
+          <div><label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">التقييم</label><input class="adm-input" id="af_rating" type="number" placeholder="4.8" min="1" max="5" step="0.1"></div>
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:12px;color:#555;display:block;margin-bottom:5px;">رابط الصورة *</label>
+          <input class="adm-input" id="af_img" placeholder="https://images.unsplash.com/..." oninput="prevImg(this.value)">
+          <div id="imgPrev" style="display:none;margin-top:8px;"><img id="imgEl" style="width:100%;height:120px;object-fit:cover;border-radius:10px;border:1.5px solid #e5e7eb;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:#f8f0ff;padding:13px;border-radius:12px;cursor:pointer;" onclick="toggleFresh()">
+          <div id="freshToggle" style="width:46px;height:24px;border-radius:24px;background:#ccc;position:relative;transition:.3s;flex-shrink:0;">
+            <div id="freshDot" style="position:absolute;top:2px;right:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 5px rgba(0,0,0,.2);"></div>
+          </div>
+          <div><div style="font-weight:800;font-size:13px;color:#333;">منتج طازج 🥬</div><div style="font-size:11px;color:#888;">يظهر في قسم "طازج يومياً"</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button onclick="closeModal()" class="adm-btn" style="padding:13px 18px;background:#f1f1f1;color:#555;font-size:14px;">إلغاء</button>
+        <button onclick="saveProduct()" class="adm-btn" id="saveBtn" style="flex:1;padding:13px;background:linear-gradient(135deg,#9C27B0,#6A1B9A);color:#fff;font-size:15px;">💾 حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE MODAL ===== -->
+<div id="delModal" class="adm-modal">
+  <div class="adm-mbox" style="max-width:360px;">
+    <div style="padding:32px;text-align:center;">
+      <div style="font-size:56px;margin-bottom:12px;">🗑️</div>
+      <div style="font-weight:900;font-size:19px;color:#222;margin-bottom:8px;">تأكيد الحذف</div>
+      <div id="delText" style="color:#888;font-size:13px;margin-bottom:22px;font-weight:600;"></div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="closeDel()" class="adm-btn" style="flex:1;padding:12px;background:#f1f1f1;color:#555;font-size:14px;">إلغاء</button>
+        <button onclick="doDelete()" class="adm-btn" style="flex:1;padding:12px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:14px;">حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP (hidden until login) ===== -->
+<div id="app" style="display:none;">
+
+  <!-- Header -->
+  <div class="adm-header">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;">⚙️</div>
+        <div>
+          <div style="font-weight:900;font-size:18px;color:#fff;">لوحة إدارة تاليا</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.7);font-weight:600;">هايبر وماركت تاليا — المنزلة دقهلية</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button onclick="openAdd()" class="adm-btn" style="padding:9px 16px;background:#FFD700;color:#333;font-size:13px;">➕ إضافة منتج</button>
+        <a href="/" style="padding:9px 16px;background:rgba(255,255,255,.15);color:#fff;font-size:13px;border-radius:12px;text-decoration:none;font-weight:800;border:1.5px solid rgba(255,255,255,.3);">🏪 المتجر</a>
+        <button onclick="logout()" style="padding:9px 14px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:20px;">
+
+    <!-- Stats -->
+    <div id="statsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;"></div>
+
+    <!-- Table -->
+    <div style="background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.06);overflow:hidden;">
+
+      <!-- Table Header -->
+      <div style="padding:18px 20px;border-bottom:1px solid #f0e5f5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <h2 style="font-weight:900;font-size:17px;color:#4A148C;">📦 المنتجات</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input class="adm-input" id="searchInput" placeholder="🔍 بحث بالاسم..." style="width:200px;" oninput="render()">
+          <button onclick="resetProducts()" class="adm-btn" style="padding:9px 14px;background:#f1f1f1;color:#555;font-size:12px;" title="استعادة المنتجات الافتراضية">🔄 استعادة</button>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div style="padding:12px 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #f0e5f5;overflow-x:auto;">
+        <button class="tab active" data-cat="all" onclick="setFilter('all')">الكل</button>
+        <button class="tab" data-cat="veg" onclick="setFilter('veg')">☕ مشروبات ساخنة </button>
+        <button class="tab" data-cat="meat" onclick="setFilter('meat')">🥩 لحوم</button>
+        <button class="tab" data-cat="dairy" onclick="setFilter('dairy')">🥛 ألبان</button>
+        <button class="tab" data-cat="grocery" onclick="setFilter('grocery')">🥫 بقالة</button>
+        <button class="tab" data-cat="cleaning" onclick="setFilter('cleaning')">🧴 منظفات</button>
+        <button class="tab" data-cat="snacks" onclick="setFilter('snacks')">🍿 سناكس</button>
+        <button class="tab" data-cat="frozen" onclick="setFilter('frozen')">🧊 مجمدات</button>
+        <button class="tab" data-cat="beverages" onclick="setFilter('beverages')">🧃 مشروبات</button>
+        <button class="tab" data-cat="baby" onclick="setFilter('baby')">👶 أطفال</button>
+        <button class="tab" data-cat="personal" onclick="setFilter('personal')">🪥 عناية</button>
+        <button class="tab" data-cat="bakery" onclick="setFilter('bakery')">🍞 مخبوزات</button>
+      </div>
+
+      <!-- Column headers -->
+      <div style="padding:0 20px;">
+        <div class="table-header" style="display:grid;grid-template-columns:56px 1fr 90px 70px 70px 100px;gap:10px;padding:10px 12px;background:#f8f0ff;border-radius:10px;margin:12px 0 6px;font-weight:900;font-size:11px;color:#4A148C;">
+          <div>صورة</div><div>المنتج</div><div>السعر</div><div class="col-disc">الخصم</div><div class="col-fresh">طازج</div><div style="text-align:center;">إجراءات</div>
+        </div>
+        <div id="productList"></div>
+        <div id="emptyMsg" style="display:none;padding:40px;text-align:center;">
+          <div style="font-size:48px;margin-bottom:10px;">🔍</div>
+          <div style="font-weight:900;color:#555;">لا توجد نتائج</div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div style="padding:14px 20px;border-top:1px solid #f0e5f5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div id="pageInfo" style="font-size:12px;color:#999;font-weight:600;"></div>
+        <div id="pageBtns" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <!-- Note -->
+    <div style="margin-top:16px;padding:14px 18px;background:#fff;border-radius:14px;border:1.5px solid #f0e5f5;font-size:12px;color:#888;font-weight:600;line-height:1.8;">
+      💡 <strong style="color:#4A148C;">التغييرات تظهر فوراً في المتجر</strong> — البيانات محفوظة في السيرفر وكل زيارة للمتجر تجيب المنتجات المحدثة.
+      <br>🔗 رابط المتجر: <a href="/" style="color:#9C27B0;font-weight:800;">الصفحة الرئيسية</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CONFIG =====
+const ADMIN_PASSWORD = 'talia2025';
+const CAT_NAMES = {veg:'خضروات',meat:'لحوم',dairy:'ألبان',bakery:'مخبوزات',grocery:'بقالة',cleaning:'منظفات',frozen:'مجمدات',beverages:'مشروبات',snacks:'سناكس',baby:'أطفال',personal:'عناية'};
+const CAT_ICONS = {veg:'🥦',meat:'🥩',dairy:'🥛',bakery:'🍞',grocery:'🥫',cleaning:'🧴',frozen:'🧊',beverages:'🧃',snacks:'🍿',baby:'👶',personal:'🪥'};
+const PAGE_SIZE = 15;
+
+// ===== STATE =====
+let products = [];
+let filterCat = 'all';
+let page = 1;
+let editId = null;
+let isFresh = false;
+let delTarget = null;
+
+// ===== LOGIN =====
+function checkPass() {
+  const val = document.getElementById('passInput').value;
+  if (val === ADMIN_PASSWORD) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    loadProducts();
+  } else {
+    document.getElementById('passErr').style.display = 'block';
+    document.getElementById('passInput').value = '';
+    document.getElementById('passInput').focus();
+    document.getElementById('loginBox').style.animation = 'none';
+    setTimeout(() => document.getElementById('loginBox').style.animation = 'admShake .4s ease', 10);
+  }
+}
+document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPass(); });
+
+function logout() {
+  if (confirm('تسجيل الخروج؟')) {
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('passInput').value = '';
+  }
+}
+
+// ===== API CALLS =====
+async function loadProducts() {
+  try {
+    const res = await fetch('/api/products');
+    if (!res.ok) throw new Error('فشل التحميل');
+    products = await res.json();
+    renderStats();
+    render();
+  } catch(e) {
+    showToast('❌ خطأ في تحميل المنتجات: ' + e.message, '#ef4444');
+  }
+}
+
+async function saveProduct() {
+  const errEl = document.getElementById('formErr');
+  const name = document.getElementById('af_name').value.trim();
+  const cat = document.getElementById('af_cat').value;
+  const price = parseFloat(document.getElementById('af_price').value);
+  const old = parseFloat(document.getElementById('af_old').value) || null;
+  const unit = document.getElementById('af_unit').value.trim();
+  const badge = document.getElementById('af_badge').value;
+  const disc = parseInt(document.getElementById('af_disc').value) || 0;
+  const rating = parseFloat(document.getElementById('af_rating').value) || 4.5;
+  const img = document.getElementById('af_img').value.trim();
+
+  const errs = [];
+  if (!name) errs.push('الاسم مطلوب');
+  if (!cat) errs.push('القسم مطلوب');
+  if (!price || price <= 0) errs.push('السعر مطلوب');
+  if (!unit) errs.push('الوحدة مطلوبة');
+  if (!img || !img.startsWith('http')) errs.push('رابط الصورة مطلوب');
+  if (errs.length) { errEl.textContent = '❌ ' + errs.join(' · '); errEl.style.display = 'block'; return; }
+
+  const data = { name, cat, price, old, unit, badge, disc, rating, rev: 50, img, fresh: isFresh };
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '⏳ جاري الحفظ...';
+  btn.disabled = true;
+
+  try {
+    let res;
+    if (editId) {
+      res = await fetch(`/api/products/${editId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    } else {
+      res = await fetch('/api/products', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    }
+    if (!res.ok) throw new Error(await res.text());
+    const saved = await res.json();
+
+    if (editId) {
+      const idx = products.findIndex(p => p.id === editId);
+      if (idx !== -1) products[idx] = saved;
+      showToast('✅ تم تعديل المنتج بنجاح!');
+    } else {
+      products.unshift(saved);
+      showToast('✅ تم إضافة المنتج بنجاح!');
+    }
+    closeModal();
+    renderStats();
+    render();
+  } catch(e) {
+    errEl.textContent = '❌ خطأ: ' + e.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.textContent = '💾 حفظ المنتج';
+    btn.disabled = false;
+  }
+}
+
+async function doDelete() {
+  if (!delTarget) return;
+  try {
+    const res = await fetch(`/api/products/${delTarget}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('فشل الحذف');
+    products = products.filter(p => p.id !== delTarget);
+    closeDel();
+    renderStats();
+    render();
+    showToast('🗑️ تم حذف المنتج', '#ef4444');
+  } catch(e) {
+    showToast('❌ ' + e.message, '#ef4444');
+  }
+}
+
+async function resetProducts() {
+  if (!confirm('استعادة جميع المنتجات الأصلية؟ سيتم حذف التغييرات.')) return;
+  try {
+    const res = await fetch('/api/products/reset', { method: 'POST' });
+    if (!res.ok) throw new Error('فشلت الاستعادة');
+    products = await res.json();
+    renderStats();
+    render();
+    showToast('🔄 تم استعادة المنتجات الأصلية');
+  } catch(e) {
+    showToast('❌ ' + e.message, '#ef4444');
+  }
+}
+
+// ===== RENDER STATS =====
+function renderStats() {
+  const total = products.length;
+  const fresh = products.filter(p => p.fresh).length;
+  const disc = products.filter(p => p.disc > 0).length;
+  const avg = total ? (products.reduce((a, b) => a + (b.rating || 0), 0) / total).toFixed(1) : '—';
+  document.getElementById('statsGrid').innerHTML = [
+    {i:'📦', v:total, l:'إجمالي المنتجات', c:'#f8f0ff', b:'#9C27B0', t:'#4A148C'},
+    {i:'🌿', v:fresh, l:'منتجات طازجة', c:'#f0fdf4', b:'#16a34a', t:'#15803d'},
+    {i:'🔥', v:disc, l:'منتجات بخصم', c:'#fef2f2', b:'#ef4444', t:'#dc2626'},
+    {i:'⭐', v:avg, l:'متوسط التقييم', c:'#fffbeb', b:'#f59e0b', t:'#b45309'},
+  ].map(s => `
+    <div class="stat-card" style="border:1.5px solid ${s.b}20;background:${s.c};">
+      <div style="font-size:30px;margin-bottom:8px;">${s.i}</div>
+      <div style="font-weight:900;font-size:24px;color:${s.t};">${s.v}</div>
+      <div style="font-size:12px;color:#888;font-weight:700;">${s.l}</div>
+    </div>
+  `).join('');
+}
+
+// ===== RENDER TABLE =====
+function setFilter(cat) {
+  filterCat = cat;
+  page = 1;
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  render();
+}
+
+function render() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const filtered = products.filter(p => {
+    const mc = filterCat === 'all' || p.cat === filterCat;
+    const mq = !q || p.name.toLowerCase().includes(q) || (CAT_NAMES[p.cat] || '').includes(q);
+    return mc && mq;
+  });
+
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (page > pages) page = pages;
+  const start = (page - 1) * PAGE_SIZE;
+  const pageData = filtered.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('emptyMsg').style.display = pageData.length ? 'none' : 'block';
+  document.getElementById('productList').innerHTML = pageData.map((p, i) => `
+    <div class="adm-row" style="display:grid;grid-template-columns:56px 1fr 90px 70px 70px 100px;gap:10px;padding:10px 12px;align-items:center;animation:fadeUp .3s ease ${i * .025}s both;">
+      <img src="${p.img}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;" onerror="this.src='https://via.placeholder.com/48'">
+      <div>
+        <div style="font-weight:800;font-size:13px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;">${p.name}</div>
+        <div style="font-size:10px;color:#aaa;font-weight:700;margin-top:2px;">${CAT_ICONS[p.cat]||''} ${CAT_NAMES[p.cat]||p.cat} · ${p.unit}</div>
+        ${p.badge ? `<span style="background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px;font-size:9px;font-weight:900;">${p.badge}</span>` : ''}
+      </div>
+      <div>
+        <div style="font-weight:900;font-size:15px;color:#4A148C;">${p.price} ج.م</div>
+        ${p.old ? `<div style="text-decoration:line-through;color:#ccc;font-size:10px;">${p.old} ج.م</div>` : ''}
+      </div>
+      <div class="col-disc" style="text-align:center;">
+        ${p.disc > 0 ? `<span style="background:#fee2e2;color:#ef4444;border-radius:6px;padding:3px 7px;font-weight:900;font-size:11px;">-${p.disc}%</span>` : '<span style="color:#ccc;font-size:11px;">—</span>'}
+      </div>
+      <div class="col-fresh" style="text-align:center;">
+        ${p.fresh ? '<span style="background:#dcfce7;color:#16a34a;border-radius:14px;padding:3px 8px;font-size:10px;font-weight:900;">✅</span>' : '<span style="color:#ccc;font-size:11px;">—</span>'}
+      </div>
+      <div style="display:flex;gap:5px;justify-content:center;">
+        <button onclick="openEdit(${p.id})" style="width:32px;height:32px;background:#f0f9ff;border:1.5px solid #bae6fd;color:#0284c7;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Cairo',sans-serif;" title="تعديل">✏️</button>
+        <button onclick="confirmDel(${p.id},'${p.name.replace(/'/g,"\\'")}') " style="width:32px;height:32px;background:#fef2f2;border:1.5px solid #fecaca;color:#ef4444;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Cairo',sans-serif;" title="حذف">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('pageInfo').textContent = total ? `عرض ${start + 1}-${Math.min(start + PAGE_SIZE, total)} من ${total} منتج` : '';
+
+  const btns = [];
+  if (pages > 1) {
+    if (page > 1) btns.push(`<button onclick="goPage(${page-1})" class="adm-btn" style="width:32px;height:32px;background:#fff;border:1.5px solid #e5e7eb;color:#555;font-size:13px;">‹</button>`);
+    for (let i = Math.max(1, page-2); i <= Math.min(pages, page+2); i++)
+      btns.push(`<button onclick="goPage(${i})" class="adm-btn" style="width:32px;height:32px;${i===page?'background:linear-gradient(135deg,#9C27B0,#4A148C);color:#fff;border:none;':'background:#fff;border:1.5px solid #e5e7eb;color:#555;'}font-size:12px;">${i}</button>`);
+    if (page < pages) btns.push(`<button onclick="goPage(${page+1})" class="adm-btn" style="width:32px;height:32px;background:#fff;border:1.5px solid #e5e7eb;color:#555;font-size:13px;">›</button>`);
+  }
+  document.getElementById('pageBtns').innerHTML = btns.join('');
+}
+
+function goPage(p) { page = p; render(); }
+
+// ===== FORM =====
+function openAdd() {
+  editId = null;
+  document.getElementById('admModalTitle').textContent = '➕ إضافة منتج جديد';
+  document.getElementById('saveBtn').textContent = '💾 إضافة المنتج';
+  clearForm();
+  document.getElementById('admModal').classList.add('show');
+}
+
+function openEdit(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editId = id;
+  document.getElementById('admModalTitle').textContent = '✏️ تعديل المنتج';
+  document.getElementById('saveBtn').textContent = '💾 حفظ التعديلات';
+  document.getElementById('formErr').style.display = 'none';
+  document.getElementById('af_name').value = p.name || '';
+  document.getElementById('af_cat').value = p.cat || '';
+  document.getElementById('af_price').value = p.price || '';
+  document.getElementById('af_old').value = p.old || '';
+  document.getElementById('af_unit').value = p.unit || '';
+  document.getElementById('af_badge').value = p.badge || '';
+  document.getElementById('af_disc').value = p.disc || 0;
+  document.getElementById('af_rating').value = p.rating || '';
+  document.getElementById('af_img').value = p.img || '';
+  isFresh = !!p.fresh;
+  updateFreshUI();
+  prevImg(p.img || '');
+  document.getElementById('admModal').classList.add('show');
+}
+
+function closeModal() { document.getElementById('admModal').classList.remove('show'); }
+
+function clearForm() {
+  ['af_name','af_cat','af_price','af_old','af_unit','af_badge','af_rating','af_img'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('af_disc').value = '0';
+  isFresh = false;
+  updateFreshUI();
+  document.getElementById('imgPrev').style.display = 'none';
+  document.getElementById('formErr').style.display = 'none';
+}
+
+function prevImg(url) {
+  const prev = document.getElementById('imgPrev'), img = document.getElementById('imgEl');
+  if (!url || !url.startsWith('http')) { prev.style.display = 'none'; return; }
+  img.src = url;
+  prev.style.display = 'block';
+  img.onerror = () => prev.style.display = 'none';
+}
+
+function toggleFresh() { isFresh = !isFresh; updateFreshUI(); }
+function updateFreshUI() {
+  const t = document.getElementById('freshToggle'), d = document.getElementById('freshDot');
+  if (isFresh) { t.style.background = '#16a34a'; d.style.right = 'auto'; d.style.left = '2px'; }
+  else { t.style.background = '#ccc'; d.style.left = 'auto'; d.style.right = '2px'; }
+}
+
+// ===== DELETE =====
+function confirmDel(id, name) {
+  delTarget = id;
+  document.getElementById('delText').textContent = `هل تريد حذف "${name}"؟`;
+  document.getElementById('delModal').classList.add('show');
+}
+function closeDel() { delTarget = null; document.getElementById('delModal').classList.remove('show'); }
+
+// ===== TOAST =====
+function showToast(msg, bg = '#16a34a') {
+  const t = document.getElementById('admToast');
+  t.textContent = msg;
+  t.style.background = `linear-gradient(135deg,${bg},${bg}cc)`;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDel(); }
+});
+document.getElementById('admModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('delModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeDel(); });
+</script>
+</body>
+</html>
